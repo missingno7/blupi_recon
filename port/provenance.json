@@ -298,7 +298,83 @@
     "port/docs/SB2_PORT.md": "Documentation receipt/prose; no implementation content. Review factual claims separately; no port code action.",
     "port/docs/WEB.md": "Documentation receipt/prose; no implementation content. Review factual claims separately; no port code action.",
     "port/oracle/SB1_SAVE.md": "Save-capture procedure/results documentation; runtime proof is scoped and hash-pinned in F472 evidence, with no executable implementation content.",
-    "port/tools/check_fidelity.py": "Fidelity gate infrastructure; requires human tooling review, no historical gameplay counterpart."
+    "port/tools/check_fidelity.py": "Fidelity gate infrastructure; requires human tooling review, no historical gameplay counterpart.",
+    "evidence/equivalence/sb1-blupi-de/ChangePhase.json": "Historical checker and inventory hashes track the DrawMap ownership correction. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-blupi-de/TreatEventBase.json": "Historical checker and inventory hashes track the DrawMap ownership correction. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-blupi-demo/ChangePhase.json": "Historical checker and inventory hashes track the DrawMap ownership correction. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-blupi-demo/GetBlupiInfo.json": "Historical checker and inventory hashes track the DrawMap ownership correction. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-blupi-demo/MockeryDetect.json": "Historical checker and inventory hashes track the DrawMap ownership correction. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-blupi-demo/QuickIcon.json": "Historical checker and inventory hashes track the DrawMap ownership correction. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-blupi-fr/ChangePhase.json": "Historical checker and inventory hashes track the DrawMap ownership correction. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-blupi-fr/TreatEventBase.json": "Historical checker and inventory hashes track the DrawMap ownership correction. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-eggbert-de/ChangePhase.json": "Retail Eggbert RTM proof for ChangePhase. This records comparator evidence only. F009 separately reviews the shared event source.",
+    "evidence/equivalence/sb1-eggbert-de/TreatEventBase.json": "Retail Eggbert RTM proof for TreatEventBase. This records comparator evidence only. F009 separately reviews the shared event source.",
+    "evidence/equivalence/sb1-eggbert-demo/ChangePhase.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-eggbert-demo/GetBlupiInfo.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-eggbert-demo/TreatEventBase.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-eggbert-demo/WindowProc.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-eggbert-en/ChangePhase.json": "Retail Eggbert RTM proof for ChangePhase. This records comparator evidence only. F009 separately reviews the shared event source.",
+    "evidence/equivalence/sb1-eggbert-en/TreatEventBase.json": "Retail Eggbert RTM proof for TreatEventBase. This records comparator evidence only. F009 separately reviews the shared event source.",
+    "evidence/equivalence/sb1-eggbert-es/ChangePhase.json": "Retail Eggbert RTM proof for ChangePhase. This records comparator evidence only. F009 separately reviews the shared event source.",
+    "evidence/equivalence/sb1-eggbert-es/TreatEventBase.json": "Retail Eggbert RTM proof for TreatEventBase. This records comparator evidence only. F009 separately reviews the shared event source.",
+    "evidence/equivalence/sb1-eggbert-fr/ChangePhase.json": "Retail Eggbert RTM proof for ChangePhase. This records comparator evidence only. F009 separately reviews the shared event source.",
+    "evidence/equivalence/sb1-eggbert-fr/TreatEventBase.json": "Retail Eggbert RTM proof for TreatEventBase. This records comparator evidence only. F009 separately reviews the shared event source.",
+    "evidence/equivalence/sb1-eggbert-it/ChangePhase.json": "Retail Eggbert RTM proof for ChangePhase. This records comparator evidence only. F009 separately reviews the shared event source.",
+    "evidence/equivalence/sb1-eggbert-it/TreatEventBase.json": "Retail Eggbert RTM proof for TreatEventBase. This records comparator evidence only. F009 separately reviews the shared event source.",
+    "evidence/equivalence/sb1-eggbert-pt/ChangePhase.json": "Retail Eggbert RTM proof for ChangePhase. This records comparator evidence only. F009 separately reviews the shared event source.",
+    "evidence/equivalence/sb1-eggbert-pt/TreatEventBase.json": "Retail Eggbert RTM proof for TreatEventBase. This records comparator evidence only. F009 separately reviews the shared event source.",
+    "evidence/equivalence/sb1-eggbert-value/ChangePhase.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-eggbert-value/TreatEventBase.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb1-eggbert-value/WindowProc.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-de/DrawButtons.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-de/GetBlupiInfo.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-de/IsBridge.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-de/IsDeepWater.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-de/IsDoor.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-de/IsOutWater.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-de/IsTeleporte.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-de/blupistep.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-de/changephase.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-en/DrawButtons.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-en/GetBlupiInfo.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-en/IsBridge.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-en/IsDeepWater.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-en/IsDoor.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-en/IsOutWater.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-en/IsTeleporte.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-en/blupistep.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-en/changephase.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-fr/DrawButtons.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-fr/GetBlupiInfo.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-fr/IsBridge.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-fr/IsDeepWater.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-fr/IsDoor.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-fr/IsOutWater.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-fr/IsTeleporte.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-fr/blupistep.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-blupi-fr/changephase.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-eggbert-en/IsDeepWater.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-eggbert-en/IsVentillo.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-eggbert-en/IsWorld.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "evidence/equivalence/sb2-eggbert-en/blupistep.json": "Only the historical proof checker hash changed. The proof payload and SDL sources are unchanged.",
+    "msvc5kb/catalog.json": "Historical compiler experiments and diagnostics. Neither SDL build reads the catalog.",
+    "oracle/sb1-blupi-demo-tree/tu_map.csv": "June demo linker ownership for DrawMap. No change to the event implementation.",
+    "oracle/sb1-blupi-demo/tu_map.csv": "Earlier demo inventory labels the shared DrawMap slot. This comparison table is outside the SDL build.",
+    "oracle/sb1-eggbert-en/functions.csv": "Retail Eggbert function boundaries for static matching. The SDL game does not use original addresses.",
+    "oracle/sb1-eggbert-en/tu_map.csv": "Retail Eggbert translation unit anchors and folded owners for historical relinks only.",
+    "oracle/tu_map.csv": "Primary DrawMap ownership correction for historical comparison. No source or port order change.",
+    "port/tests/test_fidelity_impact.py": "Asset-free regression tests for proof retirement, stale records and unreviewed deletions. No game runtime code.",
+    "toolchains.json": "VC5 and DirectX SDK pins apply to historical compilation only. SDL has its own build dependencies.",
+    "tools/build.py": "Standalone VC5 compiler selection and read-only CVTRES flags apply only to historical images.",
+    "tools/check_sb1_guard.py": "Offline ChangePhase diagnostic on existing objects and temporary candidates. It leaves SDL sources untouched.",
+    "tools/derive_target.py": "Derives static inventories and address maps from historical images. No SDL data or code is generated.",
+    "tools/equivalence_target.py": "Audits historical relocations and proof declarations. SDL behavior remains subject to separate port checks.",
+    "tools/fnprobe.py": "Offline object comparison follows the selected historical compiler and SDK. No SDL build inputs change.",
+    "tools/relink.py": "VC5 relink order and resource conversion affect comparison images only.",
+    "tools/source_tree.py": "Selects SDK headers for historical sources. The overlay resolution mirrored in the fidelity checker is unchanged.",
+    "tools/targets.py": "Per-source VC5 compiler selection is historical build metadata. The SDL targets use their own CMake configuration.",
+    "tools/test_targets.py": "Tests historical manifests, comparisons and verifier behavior without compiling SDL game sources.",
+    "tools/verify.py": "Selects and records historical compiler and SDK inputs. It does not control SDL compilation."
   },
   "reviewed_files": {
     ".github/workflows/fidelity.yml": "9bc65b9ac4718df5443e692ffd0d3aae8b27b434ad8e52ff96f2457a520b020f",
@@ -531,7 +607,7 @@
     "port/tests/sb2_mixed_depth.cmake": "880feafd5367ae05014f6fab10cc239439be5223834b79e6feaa49287be723ff",
     "port/tests/test_net_relay.cpp": "dadbcaa8db2cd0b1816b520d0173569897fe04ac7a0e68c5b50f7ecd144c66b9",
     "port/tests/test_net_tls.cpp": "2f4c5ca8012d75d3d8b23ed79f8783f06e6c782896460ae02156a1f5fa9a7a2a",
-    "port/tools/check_fidelity.py": "4400498f8c7333b9bb4e52e0f03c7fe55091e9be2885f50b597a92a5859c7b56",
+    "port/tools/check_fidelity.py": "6beb4c32ba7413d30aeef96e84c3d9ba9128d9a9ce5e3dbdbbd3444c907268e5",
     "recon.json": "2f96b33cd0df66fc490a6a1f18bbdb548b0ab9012916782e023bb9d2e54fb11e",
     "src/blupi.cpp": "96553664cff5751f661b180b9c708bb859d023492d9369f5cb8ae7cf7f85baed",
     "src/button.cpp": "e2d8121d0159193ee77a9efbb74343ceb2bdeec885969cc98ce9a967f975c98d",
@@ -582,7 +658,85 @@
     "src/texttables.h": "31e799b15ab5c5e724ff96b87f831c40fae3161538e631b4971ccc1f586343f0",
     "src/wave.h": "6a633e098262a84f53387feda19df52fdb76a0c3c804d5e9f97a56610970a992",
     "targets.json": "07a16c11b7683f058f05443814ad61ee42a5ce4f0bc05751034cac7a11a80973",
-    "games/sb2/blupi/sound.cpp": "4d00db246acd9e5ba9e946900d616a56e8b5acac2d2eb99faf6de702ced413e1"
+    "games/sb2/blupi/sound.cpp": "4d00db246acd9e5ba9e946900d616a56e8b5acac2d2eb99faf6de702ced413e1",
+    "evidence/equivalence/sb1-blupi-de/ChangePhase.json": "1524b965f13e96f037e74dc8e8992957d311ad773c3e483be6ddbecb304baf54",
+    "evidence/equivalence/sb1-blupi-de/TreatEventBase.json": "a216386c0f5bca04a64e4a777aaa08b6470b6d8265eebdb0dcae302b510aa8b4",
+    "evidence/equivalence/sb1-blupi-demo/ChangePhase.json": "f9053d76d90a20dfa7c763a7097c90cf1a9d717d82a4a42dca27016628030a09",
+    "evidence/equivalence/sb1-blupi-demo/GetBlupiInfo.json": "350434ebe4940acc73317421003402ec0edb8da34007041121cca621eb709f2e",
+    "evidence/equivalence/sb1-blupi-demo/MockeryDetect.json": "db1238d7bd42dfffd68839b76094c66f9f97dbea97e85640d6228a4d9bb91200",
+    "evidence/equivalence/sb1-blupi-demo/QuickIcon.json": "657b313041e5d567cfe208b55065deaf21ac5a6c0b1dd7188d5871c86eb46738",
+    "evidence/equivalence/sb1-blupi-fr/ChangePhase.json": "a33ae9becb071044cdd851be68e8236ea4ec145e5401241b69725613324e4504",
+    "evidence/equivalence/sb1-blupi-fr/TreatEventBase.json": "33fb1c69dc466670e8612a6edde61a9c831efc49305c5ad52791d0686f08b8d6",
+    "evidence/equivalence/sb1-eggbert-de/ChangePhase.json": "a169dd08b114cd4aa6496af79c369d2fec6c165537993f136129829c1e9a6e98",
+    "evidence/equivalence/sb1-eggbert-de/TreatEventBase.json": "4b3fa3851c14226cb465a850097bf16ba0d3834e04aecb7341f28ebb271ab4be",
+    "evidence/equivalence/sb1-eggbert-demo/ChangePhase.json": "d5fd4cb9c68acdfab1bc3ac7b28a81097c5f3d6617c9b8c15cfc1b3ee150b062",
+    "evidence/equivalence/sb1-eggbert-demo/GetBlupiInfo.json": "772bf4d211348b362eccfe3e04440b3669f4f0dae588d0209cc2f7fc3539cc35",
+    "evidence/equivalence/sb1-eggbert-demo/TreatEventBase.json": "3b1d1572dc7ce957415e5ed59ccb674cadf1a6f76f748b928d7843f39b61f672",
+    "evidence/equivalence/sb1-eggbert-demo/WindowProc.json": "19c515a7a2e63cd35c718fade304870b177fbd8a283c7211e0dda2e00700ed83",
+    "evidence/equivalence/sb1-eggbert-en/ChangePhase.json": "72cc7065619cc48087414b6fd41f144a1149bed2f05b5005b48b50c00f52d31d",
+    "evidence/equivalence/sb1-eggbert-en/TreatEventBase.json": "a7608d6e85dd927b94ad9c860be9d3a46e2ddb42836148b7c49a2b6e8ee9f051",
+    "evidence/equivalence/sb1-eggbert-es/ChangePhase.json": "4ac410accc6cf20708984aa8ff011ab235c39cee8256b6090dc396ca1632cc7e",
+    "evidence/equivalence/sb1-eggbert-es/TreatEventBase.json": "a3a89acdb1d280931f94d7587fd4e29c8e8dec652e6579efbfd3c678a8eb858d",
+    "evidence/equivalence/sb1-eggbert-fr/ChangePhase.json": "56b2464cc9c74d6a66f946c576114380c4f557564e5bb4b41fd22b3f8cb8d92f",
+    "evidence/equivalence/sb1-eggbert-fr/TreatEventBase.json": "59f14956399f60b25d58cacb31165989886c5bbcebc966ff69097177ac197ff4",
+    "evidence/equivalence/sb1-eggbert-it/ChangePhase.json": "6fb4aea3ae2ccac0492bbae6005fe97785e0b6b263e8642d19374d409aeade35",
+    "evidence/equivalence/sb1-eggbert-it/TreatEventBase.json": "7bbdea5cbbe81dba6ef2eaa44199e60f468371c2fae5c7d172540b86dc2fceff",
+    "evidence/equivalence/sb1-eggbert-pt/ChangePhase.json": "774e83b11066a50af838948453d7cb864b0039f9e03e0ee9e3609ab0b7092d2a",
+    "evidence/equivalence/sb1-eggbert-pt/TreatEventBase.json": "efe26dbb125e5c7187207fec6dba71f29537f412ad3f27d943aeaf5080afbc66",
+    "evidence/equivalence/sb1-eggbert-value/ChangePhase.json": "09c9b1118bc86d3798749df62a22553a5e6b3da95b2fd691a27bcc42bf364151",
+    "evidence/equivalence/sb1-eggbert-value/TreatEventBase.json": "da7d43cd7cec364cf9de128716c54f061d446eb13aae01274e9e0e3281b9b1f8",
+    "evidence/equivalence/sb1-eggbert-value/WindowProc.json": "5c48eddf309c805b98cc68e8efcad37c44a0e76c67b54b2795f7f54554376288",
+    "evidence/equivalence/sb2-blupi-de/DrawButtons.json": "eca8869ebcab5811b0adc01fbecf7a4e2353ab6307c068393254f4fa11dce72f",
+    "evidence/equivalence/sb2-blupi-de/GetBlupiInfo.json": "93c39dce777f3b8fe282756bdef56aacb62754b6137610ade6a6d9d0ba689dbe",
+    "evidence/equivalence/sb2-blupi-de/IsBridge.json": "83c539996f92b393e4c0cec23ae1aefeb034cfda089978886a284a37c080e137",
+    "evidence/equivalence/sb2-blupi-de/IsDeepWater.json": "ca181b5aac33e9fb935dda66a745a6c4e42efb50016df2c60bbd251f42cd6e5e",
+    "evidence/equivalence/sb2-blupi-de/IsDoor.json": "f0cb08c9fe938b467af2e433759da0c5e478f0b9745605ccba43ac90e0529f34",
+    "evidence/equivalence/sb2-blupi-de/IsOutWater.json": "295f3e9e9ef4cc15cfbb977de159fb3bac06b9c96ac90de44ff358c5f0c4bb4f",
+    "evidence/equivalence/sb2-blupi-de/IsTeleporte.json": "59a9f254240ba72006930ca87d78d63a98661a5c7b8b79e377063e01de320fda",
+    "evidence/equivalence/sb2-blupi-de/blupistep.json": "0c2267f11fed24808fd6ff6971a54d4993ea6f969e4d429a0b0c1265c52fddbf",
+    "evidence/equivalence/sb2-blupi-de/changephase.json": "821e48b5af2a6db92f99838c3818c64b1f4d7cbe307e1d391090212f68fb87c7",
+    "evidence/equivalence/sb2-blupi-en/DrawButtons.json": "213a28154788981c84c2e831243481ec5fc2409c30a55b0cae0d9c1770969cd8",
+    "evidence/equivalence/sb2-blupi-en/GetBlupiInfo.json": "f87af1aae0e5042a1d068db59c63b063d900db80a00816458a4b2d80ceda485e",
+    "evidence/equivalence/sb2-blupi-en/IsBridge.json": "b5b0d7f8ee49bd725e305b4cf1754dcbd86b3c85efb9c42daf595db36ebea4de",
+    "evidence/equivalence/sb2-blupi-en/IsDeepWater.json": "9fb1861e99fbb5ffdd139830341742b4b7e132897d46e495635517d3be2574fe",
+    "evidence/equivalence/sb2-blupi-en/IsDoor.json": "3d2f53519061fe4a390f7c7c0cefe5e242f1421b6c969087a7f4295d50b41dae",
+    "evidence/equivalence/sb2-blupi-en/IsOutWater.json": "9cd278059574b6f3628160cc8c08239d76179368a31fe40a3b50194dd61e7aca",
+    "evidence/equivalence/sb2-blupi-en/IsTeleporte.json": "11dfa19a3dc6a1454c1b9d0a562da76cafc1529726a5ab4ea44282611ec2f475",
+    "evidence/equivalence/sb2-blupi-en/blupistep.json": "7aaf06ec6b9ca492099089b18f187fa92893254736a11f0bff021d59dad698ed",
+    "evidence/equivalence/sb2-blupi-en/changephase.json": "83c39bd906a966513c9e59d253fce4edef3a5cdc914526aa3930baffea1a9ee3",
+    "evidence/equivalence/sb2-blupi-fr/DrawButtons.json": "384c7504ba1be952e3df23e61f681e641719fece195552804056d2b967a2eb8f",
+    "evidence/equivalence/sb2-blupi-fr/GetBlupiInfo.json": "76553a378ecb959e77d7a1c1b15c41d2d60ff65797cf8e86cb39405a8e04c16a",
+    "evidence/equivalence/sb2-blupi-fr/IsBridge.json": "b70bb3b17cf187b3fe65b70e44dabfc68350385c3c35ae6701a8c213fb710a89",
+    "evidence/equivalence/sb2-blupi-fr/IsDeepWater.json": "f9e3c3c4bb30657df1aa2f778f9037b910c872acd3a68893f6eb459af1d0215f",
+    "evidence/equivalence/sb2-blupi-fr/IsDoor.json": "de69238f349a6342e1a7b2dc07658e705f512ef39097e823812924f98fcca738",
+    "evidence/equivalence/sb2-blupi-fr/IsOutWater.json": "d48d297c186e367a1537d017b5d7d1d6db8c299a894220229851d68986fc7898",
+    "evidence/equivalence/sb2-blupi-fr/IsTeleporte.json": "25bea55fa66f8e84830243f3b0b189b6b31a6ef50530c1d88d2aec3cae45772d",
+    "evidence/equivalence/sb2-blupi-fr/blupistep.json": "5ad2dead21c05fbf167fdfffd5d31cdb2fa1d7f403967b54f961382f37c2acbf",
+    "evidence/equivalence/sb2-blupi-fr/changephase.json": "43b84a61bcfead2e621cef9532d3da45380da6d9141840806ea0c57cda7625de",
+    "evidence/equivalence/sb2-eggbert-en/IsDeepWater.json": "697d5319bc4ae83f0afcccf7aad6f399644f44ad617cb8d7b3df95c2e1922219",
+    "evidence/equivalence/sb2-eggbert-en/IsVentillo.json": "36afab1a970e30f2bca7709b409665371e54f1f6bbacfebfde232c909eba40f6",
+    "evidence/equivalence/sb2-eggbert-en/IsWorld.json": "07a068204974bbdf9961cc654b203b5d49b97a1c3f512cf0bb3cd398c6b33e54",
+    "evidence/equivalence/sb2-eggbert-en/blupistep.json": "f5c0fac4f95b6b018d75cb9aa097178c2cb0bbe632e6e8dd0f35e61dc11cb206",
+    "games/sb1-blupi-demo/recon.json": "51e8b081e7cde6ff03c8a16006d9ecded3e87641b7a033b32ca07c4855d5491e",
+    "msvc5kb/catalog.json": "bab73a12f65d55cbe056d279e234af60e03a4a6cbeb8e7cf315b40947ec5ed0b",
+    "oracle/sb1-blupi-demo-tree/tu_map.csv": "f4099bcb1feeac2437993217122901569f4180a51aa36be8fb00e44a5d5730a4",
+    "oracle/sb1-blupi-demo/tu_map.csv": "f4099bcb1feeac2437993217122901569f4180a51aa36be8fb00e44a5d5730a4",
+    "oracle/sb1-eggbert-en/functions.csv": "f1ec7a0e6ed2e79113d4c89d92303b137a270eced314da19c5cdc85fc67d6884",
+    "oracle/sb1-eggbert-en/tu_map.csv": "17c37201b43023e78b459cf523248d9aec78ef67dca189208d54e1671a2e99e3",
+    "oracle/tu_map.csv": "4e636b84ccf75b17cf0264ffeb69f8afa253794584e8d3b40dc644c46144f911",
+    "port/tests/fidelity_stdio.cpp": "297d9403b92626a98dc1e3d85178bbeede59f7474e3a9a55b0627234319bae68",
+    "port/tests/test_fidelity_impact.py": "f3018c11cb5c65af30b99a6b78e63d1f39676c83c0418c0274fb0f967321c4f2",
+    "toolchains.json": "64373891b0bbec026ef125ad90d24607a62eb7575e4e02d3f0f6f98d62232a52",
+    "tools/build.py": "0ef0a0296f2f6312191a570893c254cb0081b25098c5907ac09d5b273f9b7be7",
+    "tools/check_sb1_guard.py": "2f4e7e804d43e7fe643ef0acfa21f9e9bbaf655ec138212828c7f86712ab725a",
+    "tools/derive_target.py": "3536d3ee02f87b73d90a614f4a2a54e37f265df04363b31ad294fb6f59c8fc03",
+    "tools/equivalence_target.py": "000de438c4e78343af2dd8a965a49e38d309e031f384ce5500234880c55dfe2d",
+    "tools/fnprobe.py": "bc88173b361caa1ab976cb4d7bf206b98167eb35ae5d5c2eb4081a6f4ee3381f",
+    "tools/relink.py": "c61a365bd5008c0baed575efad167217936e1068c0010dea641d04dd4f377209",
+    "tools/source_tree.py": "1b0dac15d8c95d80c88c9c8c53eaf59db1a880517a41c25718495e79771e529e",
+    "tools/targets.py": "2daa2b259a37539b75d7a4e27d31e73fb913f3ca8a75c3420e5cfc7fa34fd09c",
+    "tools/test_targets.py": "7f97e9278b96e8fb5056d1fa792a1a92c1c0ec04f37e73a97f4f893bfa1d1976",
+    "tools/verify.py": "8e430fda0e825bf0fa694ae6225c537498e77956e334a591fe2b224160825c21"
   },
   "edges": [
     {
@@ -13459,7 +13613,8 @@
         "sb1_packs"
       ],
       "dependency_paths": [
-        "port/games/sb1/editions.cmake"
+        "port/games/sb1/editions.cmake",
+        "games/sb1-blupi-demo/recon.json"
       ],
       "reason": "June 1998 demo is outside the port's supported catalog. Since port 1.3.0 the port builds it as its own program, blupi-demo-sdl3 (port/games/sb1/editions.cmake): the edition's historical TUs compiled unchanged and games/sb1/game compiled again with BLUPI_EDITION_KEY (port/docs/EDITIONS.md); since after 1.5.2 its title and attract mode equal its ordinary historical build under Wine (8 bpp, 2,200 displays; port/docs/ORACLE.md \"Under Wine\"), golden traces gate them, and the Android app has it too; menus, editor and saves are not reviewed.",
       "proof_scope": [
@@ -13487,16 +13642,17 @@
         "Scripted oracle runs of blupi-demo-sdl3 (menus, editor, saves) against its edition before support can be claimed; its restrictions stay as the original has them."
       ],
       "review": {
-        "commit": "e05e22b990abb782c37a0d9fafa864d86a27e29f",
-        "disposition": "Historical remove now uses the user directory like fopen. Matching inventories and compiler choices do not change SDL build flags.",
+        "commit": "210d0c321ff4df825c6558b22a743849ce6cc9c5",
+        "disposition": "The June demo manifest credits the single shared body to DrawMap, the symbol retained by LINK. No demo gameplay or port source changed in that correction. Historical remove now uses the user directory like fopen. Matching inventories and compiler choices do not change SDL build flags.",
         "changed_paths": [
+          "games/sb1-blupi-demo/recon.json",
           "games/sb2/recon.json",
           "port/common/compat/include/port_hist_stdio.h",
           "port/common/compat/src/hist_stdio.cpp",
           "recon.json",
           "targets.json"
         ],
-        "evidence_scope": "fidelity_stdio_sb1 and fidelity_stdio_sb2 exercise mission deletion with synthetic profiles. Existing limitations remain."
+        "evidence_scope": "The demo relink places DrawMap at RVA 0x16c90. The matching gate retains 132672 STRICT bytes and four separate equivalence proofs."
       }
     },
     {
@@ -14044,7 +14200,9 @@
         "sb2_packs",
         "sb2_overlay_context"
       ],
-      "dependency_paths": [],
+      "dependency_paths": [
+        "port/tests/fidelity_stdio.cpp"
+      ],
       "reason": "Verified BlupiFile EOF/access-mode/_IOERR and real CopyMission failure/cleanup contracts at the tested I/O seam. Historical remove resolves user files through the same virtual file system as mission creation and import.",
       "proof_scope": [
         "F458: real EOF/access-mode errors plus injected CopyMission failures and cleanup; no storage-exhaustion claim",
@@ -14081,17 +14239,18 @@
         "Storage exhaustion and OS close-failure behavior remain outside the tested contract; saved-game interchange remains F472."
       ],
       "review": {
-        "commit": "e05e22b990abb782c37a0d9fafa864d86a27e29f",
-        "disposition": "Historical remove now uses the user directory like fopen. Matching inventories and compiler choices do not change SDL build flags. SB1 resets the index from the just-zeroed offset. The Eggbert title split uses the same index expression.",
+        "commit": "210d0c321ff4df825c6558b22a743849ce6cc9c5",
+        "disposition": "The port test checks both real mission paths after deletion. An adjacent slot and installed files must survive. The user-only file lookup is shared by SB1 and SB2. Historical remove now uses the user directory like fopen. Matching inventories and compiler choices do not change SDL build flags. SB1 resets the index from the just-zeroed offset. The Eggbert title split uses the same index expression.",
         "changed_paths": [
           "games/sb2/recon.json",
           "port/common/compat/include/port_hist_stdio.h",
           "port/common/compat/src/hist_stdio.cpp",
+          "port/tests/fidelity_stdio.cpp",
           "recon.json",
           "src/event.cpp",
           "targets.json"
         ],
-        "evidence_scope": "fidelity_stdio_sb1 and fidelity_stdio_sb2 exercise mission deletion with synthetic profiles. Existing limitations remain."
+        "evidence_scope": "Both fidelity_stdio tests passed on Windows with MinGW and synthetic user and game directories. No storage exhaustion claim."
       }
     },
     {
@@ -20973,6 +21132,53 @@
         "F474"
       ],
       "scope": "The historical I/O wrapper redirects remove for user missions, profile info and debug.txt. Only mission deletion is tested here. SB1 retail matching changes preserve the index calculations. The SB2 sound include and overlay affect historical builds only."
+    },
+    {
+      "commit": "210d0c321ff4df825c6558b22a743849ce6cc9c5",
+      "round": "Review of matching evidence, tools and mission test",
+      "reviewed_edges": [
+        "F454",
+        "F458"
+      ],
+      "scope": "F454 owns the independent June demo manifest. F458 owns the stdio regression test. The historical inventories, compiler tools and 58 proof updates have individual review reasons and hashes. The six retail WindowProc retirements record the previous proof hashes. Demo and Valueware retain their declarations. Their original images were unavailable for a fresh verification."
     }
-  ]
+  ],
+  "retired_certificates": {
+    "evidence/equivalence/sb1-eggbert-de/WindowProc.json": {
+      "target": "sb1/eggbert/de",
+      "symbol": "?WindowProc@@YGJPAXIIJ@Z",
+      "sha256": "d273945df72d6e5a8dc5dabc20092f720da451cb06531517ea4a29460acf2db3",
+      "reason": "WindowProc now matches STRICT at RVA 0x15f0 with all 94 relocations verified. The retail target no longer needs the padding proof. See docs/EGGBERT.md."
+    },
+    "evidence/equivalence/sb1-eggbert-en/WindowProc.json": {
+      "target": "sb1/eggbert/en",
+      "symbol": "?WindowProc@@YGJPAXIIJ@Z",
+      "sha256": "b67fd59168d4b8ede567f92d0c2d9e17e5f631a8e94e96292bd9a3c1a18600cf",
+      "reason": "WindowProc now matches STRICT at RVA 0x15f0 with all 94 relocations verified. The retail target no longer needs the padding proof. See docs/EGGBERT.md."
+    },
+    "evidence/equivalence/sb1-eggbert-es/WindowProc.json": {
+      "target": "sb1/eggbert/es",
+      "symbol": "?WindowProc@@YGJPAXIIJ@Z",
+      "sha256": "8451178da99d9151ce91fe61e27a8fd9324af2d719a81b5149b1ea512fdad6a3",
+      "reason": "WindowProc now matches STRICT at RVA 0x15f0 with all 94 relocations verified. The retail target no longer needs the padding proof. See docs/EGGBERT.md."
+    },
+    "evidence/equivalence/sb1-eggbert-fr/WindowProc.json": {
+      "target": "sb1/eggbert/fr",
+      "symbol": "?WindowProc@@YGJPAXIIJ@Z",
+      "sha256": "8bf4dc066c75b55d29958e1cff18588e8af21983d4eade9b60f2893d42cab7f8",
+      "reason": "WindowProc now matches STRICT at RVA 0x15f0 with all 94 relocations verified. The retail target no longer needs the padding proof. See docs/EGGBERT.md."
+    },
+    "evidence/equivalence/sb1-eggbert-it/WindowProc.json": {
+      "target": "sb1/eggbert/it",
+      "symbol": "?WindowProc@@YGJPAXIIJ@Z",
+      "sha256": "b2126609813adea6d8225c1e466603d193f05e5fdae3543699e962fc390aa5c9",
+      "reason": "WindowProc now matches STRICT at RVA 0x15f0 with all 94 relocations verified. The retail target no longer needs the padding proof. See docs/EGGBERT.md."
+    },
+    "evidence/equivalence/sb1-eggbert-pt/WindowProc.json": {
+      "target": "sb1/eggbert/pt",
+      "symbol": "?WindowProc@@YGJPAXIIJ@Z",
+      "sha256": "cd52c90ef58d81354fbcd6b6eb52fb315416081243886df26e8e6c7c99ab4330",
+      "reason": "WindowProc now matches STRICT at RVA 0x15f0 with all 94 relocations verified. The retail target no longer needs the padding proof. See docs/EGGBERT.md."
+    }
+  }
 }

@@ -89,6 +89,22 @@ in human review: hash updates and dispositions are review records, not signature
 Impact mode can clear a lexical-only edit while `--check` still requires refreshing
 its snapshot hash; such an edit needs no semantic equivalence disposition.
 
+### Retiring a target-local certificate
+
+When an SB1 function becomes STRICT, remove its old EQUIVALENT declaration and
+certificate together. Record the exact deleted path in `retired_certificates`
+with its target, decorated symbol, normalized SHA-256 at the comparison base and
+a reason backed by the matching verifier. Keep these records separate from the
+hashes of live files.
+
+The snapshot check rejects a present file, an active declaration or an invalid
+record. Impact review additionally requires a new record, a matching base hash
+and an EQUIVALENT proof whose declaration matches the base target. This checks
+the identity of the retired proof. Only the matching verifier establishes STRICT.
+The rule covers SB1 target-local proofs in `targets.json`. It cannot clear a
+source deletion, a missing dependency or an arbitrary evidence file. Run
+`python port/tests/test_fidelity_impact.py` for asset-free regression tests.
+
 ## Round 2 evidence (2026-10-25)
 
 F391 now has bounded SB1 editor-handler evidence; F461 has offline production

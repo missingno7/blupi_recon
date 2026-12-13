@@ -133,11 +133,50 @@ def shares(tree):
     return found
 
 
+def check_retirements(mapping, tree):
+    """Only SB1 target-local proofs declared in targets.json can be retired here."""
+    errors = []
+    targets = tree.json("targets.json")["targets"]
+    for path, record in mapping.get("retired_certificates", {}).items():
+        target = record["target"]
+        if (target not in targets or not target.startswith("sb1/") or
+                not re.fullmatch(r"evidence/equivalence/" + re.escape(target.replace("/", "-")) +
+                                 r"/[A-Za-z0-9_]+\.json", path) or
+                not re.fullmatch(r"[0-9a-f]{64}", record["sha256"]) or
+                not record["reason"].strip() or not record["symbol"].strip()):
+            errors.append(f"invalid certificate retirement: {path}")
+            continue
+        if tree.read(path) is not None:
+            errors.append(f"retired certificate still present: {path}")
+        for name, config in targets.items():
+            for entry in config.get("equivalent_functions", []):
+                if (entry["certificate"] == path or
+                        (name == target and entry["symbol"] == record["symbol"])):
+                    errors.append(f"retired certificate still declared: {path}")
+    return errors
+
+
+def retired_proof(path, old, mapping, oldmap, before):
+    """Bind the deletion to the exact proof and declaration at the comparison base."""
+    record = mapping.get("retired_certificates", {}).get(path)
+    if (not record or not oldmap or path in oldmap.get("retired_certificates", {}) or
+            digest(old) != record["sha256"]):
+        return False
+    proof = json.loads(old)
+    declaration = proof["declaration"]
+    target = record["target"]
+    base = before.json("targets.json")["targets"].get(target, {})
+    return (proof["status"] == "EQUIVALENT" and proof["target"] == target and
+            declaration["certificate"] == path and declaration["symbol"] == record["symbol"] and
+            declaration in base.get("equivalent_functions", []))
+
+
 def consistency(mapping, tree, hashes=True):
     errors = []
     if mapping["schema"] != 1:
         raise ValueError("unsupported provenance schema")
     policy = target_policy(tree)
+    errors.extend(check_retirements(mapping, tree))
     catalog = set(mapping["supported_targets"]) | set(mapping["excluded_targets"])
     if catalog != set(policy):
         errors.append("target catalog changed: review supported/excluded targets")
@@ -281,6 +320,10 @@ def impact(base, head):
             continue
         harmless = old == new or (old is not None and new is not None and old.replace(b"\r\n", b"\n") == new.replace(b"\r\n", b"\n")) or noncode_only(old, new, path)
         if not affected:
+            if (not bootstrap and old is not None and new is None and
+                    retired_proof(path, old, mapping, oldmap, before)):
+                print(f"REVIEWED {transition}: {mapping['retired_certificates'][path]['reason']}")
+                continue
             reason = mapping["not_relevant"].get(path)
             prose = PurePosixPath(path).suffix.lower() == ".md"
             recorded = (not bootstrap and reason and new is not None and
