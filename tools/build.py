@@ -123,9 +123,9 @@ def compile_unit(manifest, effective_root, unit, obj, log_dir, candidate=None):
     """Compile one TU through msvc.py; return (command, run, historical-path-unavailable)."""
     source = source_tree.compile_source(manifest, effective_root, unit["source"], candidate)
     command = [sys.executable, str(ROOT / "tools/msvc.py"), str(source),
-               "--out", str(obj), "--tree", manifest["toolchain"]["tree"],
+               "--out", str(obj), "--tree", unit.get("compiler_tree", manifest["toolchain"]["tree"]),
                "--cwd", str(ROOT), "--log-dir", str(log_dir)]
-    for include in [str(effective_root)] + manifest["toolchain"].get("include_dirs", []):
+    for include in [str(effective_root)] + source_tree.include_dirs(manifest, unit["source"]):
         command += ["--include", include]
     for define in manifest["toolchain"].get("defines", []) + unit.get("defines", []):
         command += ["--define", define]
@@ -221,15 +221,20 @@ def resolve_dll(name, search):
 def preflight(manifest, link_tree, pins):
     """Hash every toolchain component this target loads and compare with toolchains.json."""
     tree = manifest["toolchain"]["tree"].lower()
-    for alias in (tree, link_tree):
+    compilers = [tree] + sorted({u["compiler_tree"] for u in manifest["translation_units"]
+                                 if "compiler_tree" in u} - {tree})
+    for alias in (*compilers, link_tree):
         if alias not in pins["trees"]:
             raise SystemExit(f"build: toolchain {alias!r} has no pins in toolchains.json")
     _t, vc_root, shared_bin = toolchain_roots(tree)
     _l, link_vc_root, _ls = toolchain_roots(link_tree)
     linker = link_vc_root / "BIN" / "LINK.EXE"
     _env, link_search = link_environment(linker, vc_root, shared_bin)
-    used = [("compile", vc_root / "BIN" / n) for n in ("CL.EXE", "C1XX.DLL", "C2.EXE")]
-    used.append(("compile", resolve_dll("MSPDB50.DLL", [vc_root / "BIN", shared_bin])))
+    used = []
+    for compiler in compilers:
+        _, root, shared = toolchain_roots(compiler)
+        used += [("compile", root / "BIN" / n) for n in ("CL.EXE", "C1XX.DLL", "C2.EXE")]
+        used.append(("compile", resolve_dll("MSPDB50.DLL", [root / "BIN", shared])))
     used += [("resource", vc_root.parent / "SHAREDIDE/BIN" / n) for n in ("RC.EXE", "RCDLL.DLL")]
     used.append(("resource", vc_root / "MFC/INCLUDE/AFXRES.H"))
     # LINK loads its DLLs from its own directory, then PATH (link_environment); it starts CVTRES likewise.
@@ -237,6 +242,9 @@ def preflight(manifest, link_tree, pins):
     used += [("link", resolve_dll(n, link_search)) for n in ("MSPDB50.DLL", "MSDIS100.DLL")]
     used += [("libraries", p) for p in target_libraries(manifest, vc_root, link_vc_root)]
     used += [("include", DX5_ROOT / "INCLUDE" / n) for n in ("DDRAW.H", "DSOUND.H", "DPLAY.H")]
+    for alias in sorted({source_tree.source_sdk(manifest, u["source"]) for u in manifest["translation_units"]} - {None}):
+        sdk = pins["sdk"][alias]
+        used += [("include", Path(sdk["root"]) / n) for n in sdk["files"]["include"]]
     components = []
     for role, path in used:
         alias, expected = pinned_hash(pins, path)
@@ -271,6 +279,12 @@ def prepare_output(out):
 
 
 HISTLINK_PROFILES = {"rtm": "rtm-link", "sp3": "sp3-link"}
+
+
+def cvtres_arguments(resource, obj):
+    # RTM LINK produces a read-only .rsrc when it handles the .res itself.
+    # Standalone CVTRES defaults to a writable section.
+    return ["/NOLOGO", "/MACHINE:IX86", "/READONLY", f"/OUT:{obj}", str(resource)]
 
 
 def fixed_clock_command(tool, timestamp, report, arguments):
@@ -333,7 +347,7 @@ def build(spec, out, allow_unpinned=False, current_clock=False):
         if res_files and clock.get("resources"):
             res_obj = res_files[0].with_suffix(".obj")
             cvtres = fixed_clock_command("rtm-cvtres", clock["resources"], out / "clock-cvtres.json",
-                                         ["/NOLOGO", "/MACHINE:IX86", f"/OUT:{res_obj}", str(res_files[0])])
+                                         cvtres_arguments(res_files[0], res_obj))
             run = subprocess.run(cvtres, cwd=ROOT, capture_output=True, text=True, encoding="mbcs", errors="replace")
             (out / "cvtres.log").write_text(run.stdout + run.stderr, encoding="utf-8")
             if run.returncode or not res_obj.is_file():
@@ -363,7 +377,8 @@ def build(spec, out, allow_unpinned=False, current_clock=False):
         reads=dict(registry="targets.json", manifest=spec.manifest_path.relative_to(ROOT).as_posix(),
                    manifest_sections=sorted(manifest), toolchain_pins="toolchains.json",
                    original_executable=False, oracle=False, certificates=False),
-        compiler_tree=tree, linker_tree=link_tree, source_root=manifest.get("source_root", "src"),
+        compiler_tree=tree, source_compilers=spec.source_compilers, linker_tree=link_tree,
+        source_root=manifest.get("source_root", "src"),
         source_overlays=manifest.get("source_overlays", []), effective_root=str(effective_root),
         defines=manifest["toolchain"].get("defines", []), flags=manifest["toolchain"]["flags"],
         sources={u["source"]: dict(input=source_tree.resolve(manifest, u["source"]).relative_to(ROOT).as_posix(),
@@ -412,6 +427,8 @@ def summary(record):
     print(f"\n{record['target']}: {record['result']}")
     print(f"  compiler {record['compiler_tree'].upper()}, linker {record['linker_tree'].upper()}; source "
           f"{record['source_root']}" + (f" + {', '.join(record['source_overlays'])}" if record['source_overlays'] else ""))
+    for source, compiler in record["source_compilers"].items():
+        print(f"  {source}: compiler {compiler.upper()}")
     print(f"  resources: {record['resources']['status']}")
     for source, item in record["historical_paths"].items():
         print(f"  {source}: __FILE__ {item['path']} ({item['status']})")
@@ -443,6 +460,8 @@ def main(argv=None):
             line = dict(target=name, compiler=tree, linker=link_tree, source_root=manifest.get("source_root", "src"),
                         overlays=manifest.get("source_overlays", []), defines=spec.defines, image=spec.image_name,
                         resource=spec.resource_script, build_path=spec.build_path)
+            if spec.source_compilers:
+                line["source_compilers"] = spec.source_compilers
             if args.plan:
                 line["toolchain"] = preflight(manifest, link_tree, load_pins())
                 line["unpinned"] = [c["path"] for c in line["toolchain"] if not c["pinned"]]

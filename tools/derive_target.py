@@ -228,6 +228,115 @@ def align_data(src_pe, dst_pe):
     return merged
 
 
+def eggbert_signature(src_pe, dst_pe, start, span, name):
+    """Locate a unique US signature in both images, independently of objects."""
+    pattern = masked_regex(src_pe.get_data(start, span), BASE + start)
+    if pattern is None:
+        raise ValueError(f"cannot decode {name}")
+
+    def unique_entry(pe):
+        text = sections(pe)[".text"]
+        hits = [text.VirtualAddress + m.start() for m in pattern.finditer(text.get_data())
+                if m.end() - m.start() == span]
+        if len(hits) != 1:
+            raise ValueError(f"{name} signature is not unique: {hits}")
+        return hits[0]
+
+    if unique_entry(src_pe) != start:
+        raise ValueError(f"unexpected US entry for {name}")
+    return unique_entry(dst_pe)
+
+
+def eggbert_window_proc(src_pe, dst_pe, mapped):
+    """Recover the callback missing from the primary CSV, independently of DoInit.
+
+    The US STRICT body spans the complete gap between FlushGame and
+    FinishObjects. Match its executable prefix for identity only. Check both
+    dispatches, all nine destinations and the trailing index table separately.
+    No candidate object or callback pointer participates in this search.
+    """
+    start, end = 0x1610, 0x1b60
+    original = src_pe.get_data(start, end - start)
+    entry = eggbert_signature(src_pe, dst_pe, start, 0x42d, "WindowProc")
+    if entry != mapped[0x15f0] + 32 or entry + len(original) != mapped[end]:
+        raise ValueError("WindowProc no longer fills the aligned gap")
+    raw = dst_pe.get_data(entry, len(original))
+    for data, rva in ((original, start), (raw, entry)):
+        for jump, table in ((0x219, 0x430), (0x2f6, 0x440)):
+            if int.from_bytes(data[jump+3:jump+7], "little") != BASE + rva + table:
+                raise ValueError("WindowProc dispatch target changed")
+    for off in range(0x430, 0x454, 4):
+        relative = int.from_bytes(original[off:off+4], "little") - BASE - start
+        if not 0 <= relative < 0x42d or int.from_bytes(raw[off:off+4], "little") != BASE + entry + relative:
+            raise ValueError("WindowProc case target changed")
+    if raw[0x454:] != original[0x454:]:
+        raise ValueError("WindowProc switch index table or trailing alignment changed")
+    return entry
+
+
+def eggbert_body_size(pe, start, following):
+    """Measure a linear code region ending in RET and optional one-byte NOPs."""
+    data = pe.get_data(start, following - start)
+    insns = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm(data, start))
+    if not insns or insns[-1].address + insns[-1].size != following:
+        raise ValueError(f"incomplete Eggbert instruction stream at {start:#x}")
+    while insns and insns[-1].bytes == b"\x90":
+        insns.pop()
+    if not insns or insns[-1].mnemonic != "ret":
+        raise ValueError(f"missing Eggbert terminal return at {start:#x}")
+    return insns[-1].address + insns[-1].size - start
+
+
+def eggbert_inventory(src_pe, dst_pe, locations, functions, tu_rows):
+    """Complete the retail inventory using only the two registered images."""
+    # These three routines changed length in 1.1. The source lengths still
+    # describe US address ranges in address_map.json, never destination spans.
+    for start, following, name in ((0x1030, 0x12e0, "ReadConfig"),
+                                   (0x19290, 0x19310, "CheckWorld1"),
+                                   (0x19310, 0x1ae20, "ChangePhase")):
+        size = eggbert_body_size(dst_pe, locations[start], locations[following])
+        function = next(r for r in functions if int(r["rva"], 16) == start)
+        owner = next(r for r in tu_rows if int(r["rva"], 16) == start)
+        function["size"] = owner["size"] = size
+        owner["evidence"] += f". [EVIDENCE] Eggbert {name} ends at the final RET before the next anchor."
+
+    # The US CSV omitted these entries. Require a unique full-slot signature
+    # in both originals, including the alignment after each return.
+    for start, span, tu, name in (
+            (0x1c50, 64, "blupi.cpp", "TimerStep"),
+            (0x29f0, 64, "button.cpp", "CButton::CButton"),
+            (0x1edd0, 32, "jauge.cpp", "CJauge::CJauge"),
+            (0x209c0, 112, "network.cpp", "EnumProvidersCallback"),
+            (0x20b50, 128, "network.cpp", "EnumSessionsCallback")):
+        entry = eggbert_signature(src_pe, dst_pe, start, span, name)
+        if start in locations or entry in locations.values() or entry + span not in locations.values():
+            raise ValueError(f"unexpected Eggbert slot for {name}")
+        size = eggbert_body_size(dst_pe, entry, entry + span)
+        locations[start] = entry
+        functions.append(dict(rva=hex(start), size=size, name=name, kind="game"))
+        tu_rows.append(dict(rva=hex(start), size=size, tu=tu, confidence="anchored",
+                            best_source=f"sb1/blupi/us:{tu}:{name}", status="none",
+                            evidence="[EVIDENCE] Unique US and Eggbert signature through alignment "
+                                     "to the next mapped entry (derive_target.py)."))
+
+    # The movie destructor already has a thunk entry in functions.csv.
+    jump = locations[0x20450]
+    code = dst_pe.get_data(jump, 5)
+    if code[:1] != b"\xe9" or jump + 5 + int.from_bytes(code[1:], "little", signed=True) != locations[0x201a0]:
+        raise ValueError("unexpected Eggbert movie destructor target")
+    tu_rows.append(dict(rva="0x20450", size=5, tu="movie.cpp", confidence="anchored",
+                        best_source="sb1/blupi/us:movie.cpp:CMovie::~CMovie", status="none",
+                        evidence="[EVIDENCE] Tail jump to CMovie::termAVI between CMovie::CMovie and Create."))
+    # Eggbert's folded destructor is physically between CJauge's constructor
+    # and Create. The US owner was CMenu.
+    if locations[0x1edd0] + 32 != locations[0x1f010] or locations[0x1f010] + 16 != locations[0x1edf0]:
+        raise ValueError("unexpected Eggbert destructor placement")
+    owner = next(r for r in tu_rows if r["rva"] == "0x1f010")
+    owner.update(tu="jauge.cpp", best_source="jauge.cpp:CJauge::~CJauge",
+                 evidence="[EVIDENCE] Shared destructor occupies CJauge's slot at 0x1ed60. "
+                          "CMenu::CMenu and CMenu::Delete are adjacent.")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--target", required=True)
@@ -282,30 +391,53 @@ def main() -> int:
     out = ROOT / "oracle" / args.target.replace("/", "-")
     out.mkdir(parents=True, exist_ok=True)
 
-    def write(name, source_rows):
+    def write(name, source_rows, locations):
         fields = list(source_rows[0].keys())
         with open(out / name, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=fields)
             w.writeheader()
             for r in source_rows:
                 rva = int(r["rva"], 16)
-                if rva not in mapped:
+                if rva not in locations:
                     continue
                 r = dict(r)
-                r["rva"] = "0x%x" % mapped[rva]
-                if "end" in r:
-                    r["end"] = "0x%x" % (mapped[rva] + int(r["size"]))
+                r["rva"] = "0x%x" % locations[rva]
+                if "end" in fields:
+                    r["end"] = "0x%x" % (locations[rva] + int(r["size"]))
                 w.writerow(r)
 
+    locations = dict(mapped)
     if args.via:
-        # the intermediate's rows, at the target's addresses
-        inventory, mapped = mapped, step
-        write("functions.csv", via_rows)
-        write("tu_map.csv", via_tu_rows)
-        mapped = inventory
+        # Keep the intermediate inventory separate from the primary address map.
+        write("functions.csv", via_rows, step)
+        write("tu_map.csv", via_tu_rows, step)
     else:
-        write("functions.csv", rows)
-        write("tu_map.csv", tu_rows)
+        functions = [dict(r) for r in rows]
+        if src_name == "sb1/blupi/us" and targets.retail_eggbert(args.target):
+            targets.load(src_name).check_exe()
+            targets.load(args.target).check_exe()
+            # A target-only inventory entry. Keep the primary-derived address map
+            # independent of this supplemental identification.
+            entry = eggbert_window_proc(src_pe, dst_pe, mapped)
+            locations[0x1610] = entry
+            functions.append(dict(rva="0x1610", size=1360, end="0x1b60", name="WindowProc", kind="game"))
+            tu_rows.append(dict(rva="0x1610", size=1360, tu="blupi.cpp", confidence="anchored",
+                                best_source="sb1/blupi/us:blupi.cpp:WindowProc", status="none",
+                                evidence="[EVIDENCE] unique US code signature and both switch tables (derive_target.py)"))
+            eggbert_inventory(src_pe, dst_pe, locations, functions, tu_rows)
+            for inventory in (functions, tu_rows):
+                inventory.sort(key=lambda r: locations.get(int(r["rva"], 16), 0))
+            # Preserve Eggbert's established ICF owner when regenerating the map.
+            getter = next(r for r in tu_rows if r["rva"] == "0x1efc0")
+            if mapped[0x1efc0] != 0x20be0:
+                raise ValueError("unexpected Eggbert shared getter location")
+            getter.update(tu="network.cpp", best_source="sb2:network.cpp:CNetwork::GetNbSessions",
+                          evidence="[EVIDENCE] Shared getter lies in CNetwork's source-order slot between the "
+                                   "independently located EnumSessions (0x20b30) and GetSessionName (0x20bf0) bodies; "
+                                   "all six Eggbert 1 originals place the same 16 bytes at 0x20be0. Unique identical "
+                                   "CJauge::GetHide bytes do not establish physical ownership.")
+        write("functions.csv", functions, locations)
+        write("tu_map.csv", tu_rows, locations)
     code = segments([(BASE + s, BASE + d) for s, d in mapped.items()])
     data = align_data(src_pe, dst_pe)
     sizes = {int(r["rva"], 16): int(r["size"]) for r in rows}
@@ -318,8 +450,9 @@ def main() -> int:
         amap["via"] = args.via
     (out / "address_map.json").write_text(json.dumps(amap, indent=1) + "\n", encoding="utf-8")
     game = [r for r in rows if r["kind"] == "game"]
-    print(f"{args.target}: {sum(int(r['rva'], 16) in mapped for r in game)}/{len(game)} game functions, "
-          f"{len(mapped)}/{len(rows)} inventory entries located; {len(code)} code and {len(data)} data segments")
+    print(f"{args.target}: mapped {sum(int(r['rva'], 16) in mapped for r in game)}/{len(game)} "
+          f"game functions from {src_name}, {len(mapped)}/{len(rows)} source entries total; "
+          f"{len(locations) - len(mapped)} supplemental entries; {len(code)} code and {len(data)} data segments")
     return 0
 
 

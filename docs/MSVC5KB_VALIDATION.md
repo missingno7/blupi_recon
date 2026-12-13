@@ -367,3 +367,145 @@ is untested. Evidence: [SB2.md](SB2.md), `scratch/b2-continue/REPORT.md` and `re
 [NEGATIVE] Scalar-cell and early-return query alternatives lose Blupi IsMoveTraj; a cached filename
 pointer loses Eggbert DrawButtons; GetBlupiInfo local bitmask accumulators are inert. These remain
 scratch candidates. No new strict claim is made for those functions or the large remaining blockers.
+
+[EVIDENCE] 2026-12-13, `BLUPI-SB2-01`. The DirectSound descriptor size distinguishes
+the SDK interfaces even when unrelated register choices respond to header order.
+On VC5 SP3 with the canonical Eggbert 2 flags the DX5 baseline misses
+`CSound::CreateSoundBuffer`. DX7 headers for the sound implementation and
+`windows.h` before `dsound.h` recover 208 STRICT bytes including the line 64
+diagnostic and both relocations. All accepted peers remain matched. See
+[SB2.md](SB2.md) for the Blupi 2 control and the limits of this inference.
+
+[NEGATIVE] 2026-12-13. Eight VC5 SP3 full `src/event.cpp` probes on SB1 US used
+the canonical flags. Counts below are differing bytes outside relocations from
+`fnprobe.py`, diagnostic only. No candidate improved the baseline.
+
+- `BLUPI-NEG-03`, TreatEventBase. Using the initial FALSE value of `bEnable` to
+  compute the rank-zero toggle gave 30 differences. Assigning the negation to
+  `bEnable` before storing and reading back the member gave 14. Updating both
+  values in the enabling branch grew the function by 16 bytes and gave 4,696.
+  Saving the old flag in `bEnable` before the branch reproduced the original
+  candidate exactly, including its eight differences.
+- `BLUPI-ALLOC-14`, ChangePhase. Transferring SB2's music and WriteInfo guard
+  order gave 4,668 differences against 32 in the baseline. Joining the recording
+  start and stop tests with `else` gave 5,072. Nesting the demo guard still gave
+  5,072. Naming the combined music condition `bEnable` gave 5,066. All four
+  retained the same first difference at +0x84 and left TreatEventBase's code
+  bytes unchanged.
+
+### VC5 jump-table alignment in Eggbert 1 (2026-12-13)
+
+[EVIDENCE] `BLUPI-SB1-PAD-01`. With the same `src/blupi.cpp`, DX5 headers,
+`_EGAMES=1` and `/W3 /GX /O2 /ML /Gd /Gy`, the RTM compiler emits `90 8b ff`
+between the `ret 16` at the end of `WindowProc` and its first switch table.
+SP3 emits `8d 49 00`. The two complete application objects differ at exactly
+these three bytes across the extracted function payloads. The register and
+branch choices are unchanged. The entire RTM callback is STRICT at RVA
+`0x15f0` including the 94 relocation sites in each language.
+
+[NEGATIVE] An all-RTM English game compile loses 13 existing matches. In
+`event.cpp` it reproduces the same three-byte padding pattern before the
+`TreatEventBase` jump tables but leaves eight differing code bytes there and
+loses `DrawButtons`. Substituting SP3 CRT headers in RTM compiles did not
+change the 30 differing bytes of Eggbert 1's `DrawButtons` or the 13 in
+Blupi 2's. See [EGGBERT.md](EGGBERT.md) for additional controls.
+
+### Eggbert 1 event unit (2026-12-13)
+
+[EVIDENCE] `BLUPI-SB1-EVENT-01`. With RTM and the original flags, the direct
+index `text[line2 - m_filenameBuffer[i]]` keeps `DrawButtons` STRICT. It corrects
+the 30 differing bytes seen with the named length under RTM. In the US SP3
+control the same substitution introduces 30 differences. The RTM event unit
+reproduces all three padding bytes at `TreatEventBase+0x1abd`.
+
+[EVIDENCE] In English Eggbert 1 the initial selection in each network list
+immediately follows `m_filePageOffset = 0`. The table gives differing bytes in
+`ChangePhase` outside relocations for full event TU compiles. The US build retains
+its music and WriteInfo guard order in every control.
+
+| Provider selection | Session selection | Eggbert RTM | Blupi US SP3 |
+|---|---|---:|---:|
+| Zero | Zero | 279 | 32 |
+| Page offset | Zero | 279 | 32 |
+| Zero | Page offset | 279 | 32 |
+| Page offset | Page offset | 32 | 32 |
+
+[EVIDENCE] The fourth form restores the load of the offset into EDI before
+`imul ecx` at the first page test and all subsequent differing instructions.
+All six Eggbert relinks changed at exactly 250 non-timestamp offsets. Every
+changed byte equals its original. The four Blupi reports and relinks are stable
+under the regression gate's timestamp rules.
+
+[NEGATIVE] Forwarding the stored multiplayer flag to either or both `SetMulti`
+calls and forwarding `m_phase` to the recursive PLAY call failed to fix the
+earlier guard allocation. With the original condition order all eight combinations
+gave 4,668 differing bytes on US SP3. For `TreatEventBase`, saving the old position
+with post-increment and testing the table at that position plus one produced
+five differing bytes in the RTM and SP3 probes. The relocation at +0x408 also
+acquired a +1 addend. The candidate uses EDX for the increment and CL for the
+terminator, while the original uses ECX and DL. This fails the exact comparison.
+
+[NEGATIVE] A further 22 US SP3 full-unit compiles included two controls and
+20 variants of the QUITPLAY mission selection with the original guard order.
+Separate returns, a common mission variable, named current mission, conditional
+expressions and shared exits all kept the wrong zero register at +0x83
+(`xor ebx,ebx` where the original uses EDI). In the same probes, twelve ways
+of naming or testing the next character retained all eight differences in
+`TreatEventBase`. Moving the feedback initialization ahead of the position
+increment produced at least 44 differences and still used EDX for the toggle.
+
+### ChangePhase short-circuit order (2026-12-13)
+
+[EVIDENCE] The late Icy Tower fixes on `codex/remaining-matches` (commit
+`d9f72e3`) recovered a missing decision flag in `play` and corrected a
+misassociated `else` in `draw_frame`. The useful check for SB1 was to trace
+the field reads separately from the branch exits. In the original music test,
+demo playback is checked first and the old phase is read only when entering
+PLAY outside demo playback. The accepted reconstruction checks the old phase
+first and demo playback last. Both give the same exits under the certificate's
+stable-field assumption.
+
+[EVIDENCE] For `BLUPI-ALLOC-14`, 32 complete US SP3 event compiles varied the
+two PLAY operands, the two WriteInfo operands and eight positions of the demo
+test. The six other phases kept their original order. Only seven cases gave
+`xor edi,edi` at +0x83. They all tested the old phase first, PLAY before GAMER
+at WriteInfo, and demo playback after the PLAY pair. The table counts differing
+bytes outside relocations.
+
+| Exclusions before the demo test | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ChangePhase differences | 20 | 27 | 28 | 29 | 30 | 31 | 32 |
+
+[EVIDENCE] Moving `!m_bDemoPlay` immediately after the PLAY pair restores
+the six exclusions at +0xe0 through +0x10f. On US, 15 bytes change, 12 become
+exact and three remain different. Ten differences remain in +0xc5..+0xdf
+and ten in WriteInfo. All nine retail builds give the same 20 offsets.
+The other 93 event functions retain identical code and symbolic relocations.
+All ChangePhase relocation records remain unchanged (231 Blupi, 230 Eggbert).
+The US scratch verification kept all accepted functions, then stopped at the
+standalone certificate check's exact expectation of 32 differences.
+The candidate remains outside the accepted build.
+
+Run the diagnostic against a passing relink with its original objects available.
+
+```powershell
+.pyenv\python.exe tools/check_sb1_guard.py build/gate-dec13-live-sb1-blupi-us --early-demo
+```
+
+The diagnostic checks the control flow and all predicate classes with
+`sb1_structure`. It also checks the two direct color getter calls in the
+original and baseline relink. In every Blupi original, ChangePhase+0x6db and
+LoadImages+0x32 call the 16-byte slot at RVA `0x22dc0`. In Eggbert the call
+offsets are +0x706 and +0x32 and the slot is `0x22d20`. Both pixmap getters
+match the complete relocation-free `CSound::GetEnable` body and share its
+address in each link map. The comparator still requires a STRICT caller for
+`GetTrueColorBack`. No additional bytes or FOLDED records are claimed.
+
+[NEGATIVE] Separate WriteInfo branches, switch cases, named predicates and
+shared labels could not retain the original GAMER-first tests and surrounding
+instructions. The switch emits two subtractions. A named decision with GAMER
+first emits an extra Boolean result. Eight controls with an incorrect excluded
+phase lost the original zero register. The checker rejected the INFO-for-STOP
+control on changed relocation offsets. Saving the character position in
+`TreatEventBase` changed its indexing registers or moved the terminator load
+ahead of the position store. The eight differences remained in the best forms.

@@ -3,6 +3,7 @@
 
 #define BLUPI_HIST_STDIO_IMPLEMENTATION
 #include "port_hist_stdio.h"
+#include "platform/vfs.h"
 
 #include <new>
 
@@ -21,6 +22,12 @@ extern "C" int blupi_hist_fclose(BlupiFile* stream)
 	int result = fclose(stream->file);
 	delete stream;
 	return result;
+}
+
+extern "C" int blupi_hist_remove(const char* path)
+{
+	// Match fopen's user directory even when the working directory is elsewhere.
+	return blupi::vfs::remove(path) ? 0 : -1;
 }
 
 extern "C" size_t blupi_hist_fread(void* buffer, size_t size, size_t count, BlupiFile* stream)

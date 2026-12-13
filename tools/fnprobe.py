@@ -46,11 +46,12 @@ def compile_unit(canonical: str, source: Path, out_dir: Path, extra_flags: list[
     if unit in manifest["translation_units"]:
         source = source_tree.compile_source(manifest, source_root, canonical, source)
     obj = out_dir / (Path(canonical).stem + ".obj")
-    command = [sys.executable, str(ROOT / "tools" / "msvc.py"), str(source), "--tree", tree or tool["tree"],
+    command = [sys.executable, str(ROOT / "tools" / "msvc.py"), str(source),
+               "--tree", tree or unit.get("compiler_tree", tool["tree"]),
                "--out", str(obj), "--log-dir", str(out_dir / "logs"), "--cwd", str(ROOT)]
     if unit.get("build_path"):
         command += ["--build-path", unit["build_path"]]
-    includes = [source_root] + [Path(p) for p in tool.get("include_dirs", [])]
+    includes = [source_root] + [Path(p) for p in source_tree.include_dirs(manifest, canonical)]
     if source.parent != source_root:
         includes.insert(0, source.parent)
     for include in includes:

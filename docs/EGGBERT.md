@@ -17,18 +17,30 @@ reconstruction builds both, and what it means for the port. Static reads only (2
   | `egames.exe` | 5.00 | no | yes |
   | `BLUPI.EXE` (1.0) | 5.10 | yes | no |
 
-- [EVIDENCE] The code is SP3's, not RTM's. With the RTM compiler, 17 functions differ; with SP3,
-  only the version 1.1 changes do.
+- [EVIDENCE] The reproducing build uses SP3 by default and VC5 RTM for the complete
+  `src/blupi.cpp` and `src/event.cpp` translation units. In the initial 2026-12-13
+  English control, moving all game sources to RTM lost 13 STRICT bodies, including
+  `Display` and `DrawButtons`.
+  Changing only the application compiler kept all peers and gained `WindowProc`.
+  The compiler switch changes three bytes in the application function payloads.
+- [EVIDENCE] The earlier report that all tested compilers gave `8d 49 00` was incorrect.
+  At `WindowProc+0x42d`, just after the return and before the first switch table, RTM
+  emits `90 8b ff`, matching the original. SP2, SP3 and the tested NT5 compilers give
+  `8d 49 00`. SP3 with `/G4`, `/G5`, `/GB` or `/Zp2` retains those three differences.
+  The first table starts at +0x430 with either encoding. The unchanged comparator
+  verifies all 1,360 bytes and 94 relocations, including the static instance handle.
+- [EVIDENCE] In `DrawButtons`, indexing the copied title by
+  `line2 - m_filenameBuffer[i]` directly restores all 30 bytes that changed under RTM.
+  The named length remains necessary with Blupi's SP3 build. RTM also matches the
+  three bytes at `TreatEventBase+0x1abd` before the table at +0x1ac0. The remaining
+  eight differing bytes are in the rank-zero toggle and the later window handle load.
+- [HYPOTHESIS] The application and event sources may have been recompiled with RTM
+  alongside older objects. The exact build history is open.
 - [EVIDENCE] The target-scoped EQUIVALENT tier (`tools/equivalence_target.py`, certificates in
   `evidence/equivalence/sb1-*`; `scratch/w-sb1equiv/REPORT.md`) now covers SB1's secondary targets:
-  `ChangePhase` and `TreatEventBase` on all eight (14,000 bytes), plus Speedy Eggbert 1's `WindowProc`
-  (its three differing bytes are unreachable padding before the jump table; 15,360 bytes per Eggbert
-  language). `DoInit`'s 235 relocations are all verified (its raw status stays RELOC-UNVERIFIED). SB1's
+  `ChangePhase` and `TreatEventBase` on all eight (14,000 bytes each).
+  Eggbert 1's `DoInit` is STRICT with all 235 relocations verified. SB1's
   pinned primary checker and certificates are unchanged; EQUIVALENT never counts as STRICT.
-- [OPEN] `WindowProc` differs from SP3's output in three alignment-padding bytes before its jump
-  table: `90 8b ff` in 1.1, `8d 49 00` from every installed compiler (RTM, SP2, SP3, NT5 1592 and
-  1691, VC6). `WindowProc`, and `DoInit` (whose reference to it is proven only once it matches),
-  are excluded for the Eggbert targets.
 - [EVIDENCE] This linker places uninitialised data straddling the end of `.data`'s raw bytes
   (`g_CDPath`). `tools/cmpfunc.py` now accepts that (all zero either way); the certificates were
   re-certified, and only the comparator hash changed.
@@ -46,8 +58,9 @@ reconstruction builds both, and what it means for the port. Static reads only (2
   - `CheckWorld1` always passes.
 - [EVIDENCE] **Quitting**: `ChangePhase` closes the program on `WM_PHASE_BYE`, the goodbye screen,
   where 1.0 does on `WM_PHASE_DOQUIT`; 1.1 shows no goodbye screen.
-- [EVIDENCE] **A background image that fails to load** leads straight to the insert-CD screen; 1.0
-  first logs `[Cache error]` and waits for the mouse.
+- [EVIDENCE] **A background image that fails to load** logs `[Cache error]` and
+  clears the wait cursor in both versions. Version 1.1 returns to the title,
+  while 1.0 retries through the insert-CD screen.
 - [EVIDENCE] **"Version 1.1"** on the title screen.
 - [EVIDENCE] **Presentation and localisation**:
   - the title image (`INIT.BLP`);
@@ -62,35 +75,103 @@ reconstruction builds both, and what it means for the port. Static reads only (2
 
 ## Matching
 
-[SNAPSHOT, superseded] The fresh accepted coverage (2026-10-25, `tools/target_coverage.py`) is
-**123,088 / 141,328** for every language, with 3 EQUIVALENT (15,360 B). See [STATUS.md](STATUS.md). The
-table below is 32 bytes higher, an earlier state.
+[EVIDENCE] 2026-12-13. Each language has 406 STRICT and 6 FOLDED records covering
+**127,296 / 141,328** bytes, plus 2 EQUIVALENT functions (14,000 B). The last 32 bytes
+are DirectX import thunks and alignment. See [STATUS.md](STATUS.md).
+
+The original inventory lacked `WindowProc` even in the US build, where the complete
+function is STRICT. `derive_target.py` now locates its 1,069-byte executable prefix
+uniquely in each Eggbert original using the US image, masking addresses for identification
+only. The aligned gap between `FlushGame` and `FinishObjects` is exactly 1,360 bytes.
+Both switch instructions reference the expected tables, all nine destinations have the
+same offsets within the function and the index table and trailing padding match. This
+locates the entry at RVA `0x15f0` independently of the callback pointer in `DoInit`.
+The shared Eggbert inventory records it. The RTM object also matches the three padding bytes.
+
+With the original inventory, the sole unresolved relocation in `DoInit` was the callback
+at offset `0x48`. With the entry restored, the unchanged comparator verifies the full
+2,816-byte function at RVA `0x1ed0`. The secondary checker also requires a STRICT result
+and rechecks all 235 sites. The 32-byte `CJauge::CJauge` at RVA `0x1ed40` already had one
+raw-exact hit and a verified reference from STRICT `CDecor::CDecor` in each language.
+Its absence from the primary CSV prevented automatic translation of its acceptance
+record. Each target now records that constructor directly.
+
+### Retail inventory audit (2026-12-13)
+
+[EVIDENCE] The shared inventory now accounts for all 408 physical game function
+slots in each of the six originals. The four import thunks and their padding occupy
+the last 32 bytes. `tools/derive_target.py` checks unique signatures in both images
+for `TimerStep`, the `CButton` and `CJauge` constructors and the two DirectPlay
+callbacks. It also checks the jump from the movie destructor to `termAVI`.
+These functions already passed the object comparison. The new entries add no
+coverage and leave the US-to-Eggbert address map unchanged.
+
+[EVIDENCE] Three US body lengths were wrong for Eggbert. Disassembly through
+the last return before the next anchor gives these sizes in every language.
+The comparator includes alignment in the slot size.
+
+| Function | Eggbert RVA | Body bytes | Slot bytes |
+|---|---:|---:|---:|
+| ReadConfig | `0x1030` | 656 | 656 |
+| CheckWorld1 | `0x19270` | 6 | 16 |
+| ChangePhase | `0x19280` | 6,925 | 6,928 |
+
+[EVIDENCE] The shared empty destructor at `0x1ed60` lies between the gauge
+constructor and `CJauge::Create`. The menu constructor at `0x1ef60` is immediately
+followed by `CMenu::Delete`. With that ownership corrected, `--order oracle`,
+`--order eggbert-jauge-before-menu` and the standalone build all put gauge first.
+In six relinks this makes RTM LINK keep the shared getter in the gauge unit.
+It shifts 37 other functions forward by 16 bytes. The original keeps the network
+copy at `0x20be0`. The default comparison order now explicitly puts menu first
+to preserve the previous image and getter placement. Neither order reproduces
+the complete original layout.
+
+[NEGATIVE] An English test with external linkage on both callback declarations
+and definitions restored callback order. With gauge first, all four functions
+then landed 16 bytes late. Putting CRT libraries first shortened the text section
+by 16 bytes and displaced more functions in both linkage tests. No callback or
+library changes were adopted.
 
 | Target | Strict bytes | Notes |
 |---|---|---|
-| `sb1/eggbert/en` | 123,120 / 141,328 | `_EGAMES`; WindowProc and DoInit excluded |
-| `sb1/eggbert/de` | 123,120 / 141,328 | also `LANGUAGE_DE` (help layout), `LANGUAGE_ACCENTS` |
-| `sb1/eggbert/es` | 123,120 / 141,328 | `LANGUAGE_ACCENTS`, `LANGUAGE_ES` (width of `¡`) |
-| `sb1/eggbert/fr` | 123,120 / 141,328 | strings only |
-| `sb1/eggbert/it` | 123,120 / 141,328 | `LANGUAGE_ACCENTS` |
-| `sb1/eggbert/pt` | 123,120 / 141,328 | `LANGUAGE_ACCENTS`, `LANGUAGE_PT` (no `ì`) |
+| `sb1/eggbert/en` | 127,296 / 141,328 | `_EGAMES` |
+| `sb1/eggbert/de` | 127,296 / 141,328 | also `LANGUAGE_DE` (help layout), `LANGUAGE_ACCENTS` |
+| `sb1/eggbert/es` | 127,296 / 141,328 | `LANGUAGE_ACCENTS`, `LANGUAGE_ES` (width of `¡`) |
+| `sb1/eggbert/fr` | 127,296 / 141,328 | strings only |
+| `sb1/eggbert/it` | 127,296 / 141,328 | `LANGUAGE_ACCENTS` |
+| `sb1/eggbert/pt` | 127,296 / 141,328 | `LANGUAGE_ACCENTS`, `LANGUAGE_PT` (no `ì`) |
 
 - [EVIDENCE] A negative control fails as it should: Spanish without its defines mismatches in
   `GetCharWidth` and `DrawChar`.
 - [EVIDENCE] `ChangePhase`'s 1.1 changes (`scratch/w-eggcp/REPORT.md`): after a background-load or a
   mission-read failure, version 1.1 logs `[Cache error]`, waits for the mouse and returns to the title
   (`WM_PHASE_INIT`) instead of retrying via the disc screen, as Speedy Eggbert 2 does. With them, the
-  function's differences fall from 4,374 to 279 bytes in all six languages; it still carries the primary
-  target's guard-order residue plus 247 bytes [OPEN]. The relinked `.text` now has the original's size, and
-  365/408 accepted functions land at their original RVA (`--order eggbert-jauge-before-menu`). The
+  function's differences fell from 4,374 to 279 bytes in all six languages. The
+  subsequent page-selection fix below reduced this to 32. The relinked `.text` has the original's size. The
   return-TRUE body at 0x19270 is now owned by `CEvent::CheckWorld1` (event.cpp's region) with
   `CPixmap::Flush` FOLDED into it; coverage is unchanged.
 - [EVIDENCE] `tools/relink.py --target` relinks every 1.1 target with its own linker, order and generated
   resource script (`src/res/sb1-*.rc`, `tools/make_rc.py --target`; `scratch/w-sb1relink/REPORT.md`): no
-  unresolved or duplicate symbols; Speedy Eggbert 1: 365/408 accepted functions at their original RVA (with `ChangePhase`'s 1.1 code and
-  `--order eggbert-jauge-before-menu`),
-  `.rsrc` equal except 71 timestamp fields; German/French Speedy Blupi: 394/412, `.rsrc` raw exact.
+  unresolved or duplicate symbols. Eggbert 1's `.rsrc` matches except for 71 timestamp fields.
+  German and French Speedy Blupi have byte-exact `.rsrc` sections.
   [OPEN] Full `.text`/`.data` image equality.
+
+## Event code in all six languages (2026-12-13)
+
+[EVIDENCE] In both the provider and session lists, `ChangePhase` sets the page
+offset to zero and selects the first entry with `m_fileIndex = m_filePageOffset`.
+With the earlier literal-zero selection the two statements produce the same stores,
+but 247 bytes differ later in the function. Updating either list alone leaves all
+247 differences. Updating both matches those bytes in every language and leaves
+the four Blupi verifier reports unchanged, including the demo.
+
+[EVIDENCE] The revised proofs cover just the same regions as retail Blupi 1.
+`ChangePhase` has 32 differing bytes in the music and WriteInfo tests and 230
+verified relocations. `TreatEventBase` has eight differing bytes and 273 verified
+relocations. Both remain EQUIVALENT. The earlier 23 additional scheduling regions
+and three-byte padding allowance have been removed from the Eggbert declarations.
+The regression-gate relinks now place 393 of 412 uniquely mapped accepted functions
+at their original RVAs. See [STATUS.md](STATUS.md) for whole-image differences.
 
 ## What it means for the port
 

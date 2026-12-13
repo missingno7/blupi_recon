@@ -6,7 +6,7 @@ elsewhere:
 
 | Operation | Reads | Answers | Command / document |
 |---|---|---|---|
-| Ordinary build | sources, resource scripts, `targets.json`, manifest build sections, `toolchains.json`, external VC5/DX5 | "does it compile and link?" | `tools/build.py` (this page) |
+| Ordinary build | sources, resource scripts, `targets.json`, manifest build sections, `toolchains.json`, VC5, DX5 and Eggbert 2's DX7 headers | "does it compile and link?" | `tools/build.py` (this page) |
 | Historical verification | the original executable, `oracle/`, certificates, matching tools | STRICT / FOLDED / EQUIVALENT, image layout | `tools/verify.py`, `tools/relink.py` (docs/WORKFLOW.md) |
 | Runtime and port fidelity | game data, test infrastructure | "does it behave like the original?" | docs/RUNTIME.md, port/docs/FIDELITY.md |
 
@@ -19,9 +19,10 @@ All of these are external, and none is vendored.
 
 | Dependency | Where | Used for |
 |---|---|---|
-| Visual C++ 5.0 SP3 | `C:\tools\msvc5_sp3` | compile (SB1 Blupi, Eggbert 1, Eggbert 2) and link (SB1 Blupi, Eggbert 2) |
-| Visual C++ 5.0 RTM | `C:\tools\msvc5_rtm` | compile (Blupi 2, SB1 demo) and link (Eggbert 1, Blupi 2, demo) |
+| Visual C++ 5.0 SP3 | `C:\tools\msvc5_sp3` | compile (SB1 Blupi, retail Eggbert 1 except `blupi.cpp` and `event.cpp`, Eggbert Demo, Valueware, Eggbert 2) and link (SB1 Blupi, Eggbert 2) |
+| Visual C++ 5.0 RTM | `C:\tools\msvc5_rtm` | compile (Eggbert 1's `blupi.cpp` and `event.cpp`, Blupi 2, SB1 demo) and link (Eggbert 1, Blupi 2, demo) |
 | DirectX 5 SDK | `C:\tools\dx5sdk` | `ddraw.h`, `dsound.h`, `dplay.h`, `dsound/ddraw/dplayx.lib` |
+| DirectX 7 SDK headers | `C:\tools\dx7sdk\include` | Eggbert 2's `sound.cpp` only. The import libraries remain DX5. |
 | Python 3.11 + pefile | `.pyenv\python.exe` (repo-local, ignored) | the build driver; pefile for the static image report |
 | Windows | host | VC5 is Win32; any 64-bit Windows runs it |
 
@@ -32,9 +33,14 @@ Expected component hashes are pinned in `toolchains.json`:
 - **link:** LINK, CVTRES, MSPDB50, MSDIS100
 - **libraries:** KERNEL32, USER32, GDI32, WINMM, LIBC, OLDNAMES
 - **DX5:** the headers and import libraries listed above
+- **DX7** pins cover `dsound.h`, `d3dtypes.h`, `d3dvec.inl` and `ddraw.h`. The manifest's `source_sdks` keys name the source file selected after resolving overlays. Blupi 2's own `sound.cpp` keeps DX5.
 
 [EVIDENCE] CL.EXE is the same file in both trees (11.00.7022). The compiler release is identified by
 C1XX/C2: SP3 is 11.00.7303 and RTM is 11.00.7022. Never select a compiler by its banner.
+
+Retail Eggbert 1's `source_compilers` entry selects RTM for both the application and event
+translation units. The ordinary build checks the pins of both compiler trees. All edition and language
+defines still apply project-wide. See [EGGBERT.md](EGGBERT.md) for the controls.
 
 The build refuses a component that differs from its pin. `--allow-unpinned-toolchain` overrides this and
 records it as DEGRADED.
@@ -104,7 +110,16 @@ directory holds:
 
 ## Targets
 
-These are fresh results from 2026-10-25, on commit `a4a2352`. The two rows marked 2026-11-11 are the
+[EVIDENCE] On 2026-12-13 the English Eggbert 1 standalone build with RTM for
+`src/blupi.cpp` and `src/event.cpp` and SP3 for the other game sources produced a 534,528-byte image.
+Its SHA-256 excluding timestamps was
+`101914f6b21cff1900a2f8cc3b6b218debc9cfcc83fdf1fc56e27d6edf81d2a8`.
+Relinking the verified objects with `--order recorded` reproduced this digest.
+
+[EVIDENCE] With the fixed clock, Eggbert Demo and Valueware now reproduce the
+timestamp-independent digests in the table. See the resource section comparison below.
+
+The table preserves results from 2026-10-25, on commit `a4a2352`. The two rows marked 2026-11-11 are the
 Speedy Eggbert Demo and Valueware ([EGGBERT_DEMO.md](EGGBERT_DEMO.md), [EGGBERT_VALUE.md](EGGBERT_VALUE.md)),
 built on that day; `--all` then builds 16 targets.
 
@@ -149,8 +164,10 @@ environment, shared with `tools/relink.py`; `build.json` records the DLLs actual
 - **Base, alignment and object order** are each manifest's `standalone_link`. They are chosen
   ordinary-build settings: the object order is the text order of the originals' TU anchors.
   [EVIDENCE] They are not a claim of the original linker inputs, TU population or source layout
-  (docs/research/SB1_CLOSURE.md). Eggbert 1's originals place `menu` before `jauge`; the shared SB1 order is
-  kept for all SB1 targets.
+  (docs/research/SB1_CLOSURE.md). Eggbert 1's originals place `jauge` before `menu`, as does the shared
+  SB1 standalone order. The comparison tool `tools/relink.py` preserves its earlier Eggbert 1
+  baseline with `--order eggbert-menu-before-jauge` by default. Use `--order oracle` for the
+  physical order. See [EGGBERT.md](EGGBERT.md) for the effect on identical code folding.
 - **Blupi 2's overlay** is staged by `tools/source_tree.py`, so that quoted includes resolve to the
   edition's headers. The logical TU names stay in `games/sb2/src/`.
 - **The SB1 June demo** has its own source tree and resource script since 2026-11-11
@@ -213,6 +230,21 @@ What the build records and checks:
 - **The clean-export test passes.** `tools/check_clean_build.py --ref repro-build --compare
   build/standalone` exported commit `4d05d91` and built all 16 targets from it. Every image is byte for
   byte equal to the main checkout's independent build, and every object's sections are equal.
+
+### RTM resource section flags (2026-12-13)
+
+[EVIDENCE] In English retail Eggbert 1, Eggbert Demo and Valueware, building with
+the fixed clock previously changed one byte outside the 72 timestamp fields.
+At file offset `0x23f`, the high byte of the `.rsrc` section flags was `c0`
+instead of `40`. Standalone RTM CVTRES defaults to a writable section. The
+ordinary LINK path with `--current-clock` produced `0x40000040`, as did all
+ten available original executables with nonzero resource times.
+
+Both explicit RTM CVTRES calls now specify `/READONLY`. Fixed and current-clock
+builds of those three Eggbert editions agree outside the timestamps. For Demo
+and Valueware, comparing the fixed-clock images to independent builds from
+e05e22b on the same host found just the flag byte above. This is a build
+comparison. The two Eggbert edition originals were unavailable for verification.
 
 ## Remaining limitations
 

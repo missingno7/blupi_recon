@@ -1428,7 +1428,7 @@
       "tu": "src/event.cpp"
     },
     {
-      "symbol": "?NetDraw@CEvent@@IAEXXZ",
+      "symbol": "?DrawMap@CEvent@@QAEXXZ",
       "rva": "0x00016e80",
       "size": 48,
       "tu": "src/event.cpp"
@@ -2826,8 +2826,8 @@
       "reason": "[EVIDENCE] RVA 0x108a0 is owned and accepted under decnet.cpp; the identical decmove.cpp candidate is a duplicate source copy, not a second target function."
     },
     {
-      "symbol": "?DrawMap@CEvent@@QAEXXZ",
-      "reason": "[EVIDENCE] Same 48-byte body and target RVA 0x16e80 as CEvent::NetDraw; accept the shared code once under NetDraw while source identity remains ambiguous."
+      "symbol": "?NetDraw@CEvent@@IAEXXZ",
+      "reason": "[EVIDENCE] CEvent::DrawMap and NetDraw match the same 48 bytes. ChangeButtons calls DrawMap and LINK retains it in all ten SB1 builds. Count the body once under the live symbol."
     }
   ],
   "standalone_link": {

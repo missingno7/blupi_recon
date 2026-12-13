@@ -8,7 +8,12 @@ Russian edition was documented ([EGGBERT_RU.md](EGGBERT_RU.md)), the port's prov
 updated, this page moved to `main`, and the port section (5) was re-run for port 1.5.0, and again
 for port 1.5.2 (`wss://` on the desktop and Android) the same day. On **2026-11-13** it was re-run for
 port 1.6.0, with the Windows package also checked on Windows 10.
- Each figure is marked **fresh** (re-run for this page) or
+Retail and June Blupi demo matching figures were verified **2026-12-13**. Eggbert Demo and
+Valueware retain their November comparison results. Their original executables were unavailable
+for fresh verification. Only the shared checker hash changed in their seven certificates.
+Both standalone builds differ from e05e22b only in the read-only resource flag
+([BUILDING.md](BUILDING.md)).
+Each figure is marked **fresh** (re-run for this page) or
 **doc** (taken from the cited document). Progress is reported per executable; no figure here is a
 combined metric. The previous SB1-only page is preserved as
 [research/SB1_STATUS_2026-10-19.md](research/SB1_STATUS_2026-10-19.md).
@@ -32,12 +37,12 @@ Fresh: `tools/target_coverage.py --target <t>` over the accepted manifests. The 
 | Speedy Blupi 1 (1998), US | `sb1/blupi/us` (primary) | 407 + 6 | 127,456 / 141,488 (90.1%) |
 | Speedy Blupi 1, German | `sb1/blupi/de` | 407 + 6 | 127,456 / 141,488 (90.1%) |
 | Speedy Blupi 1, French | `sb1/blupi/fr` | 407 + 6 | 127,456 / 141,488 (90.1%) |
-| Speedy Eggbert 1 (1999) | `sb1/eggbert/en`, `de`, `es`, `fr`, `it`, `pt` (each) | 403 + 6 | 123,088 / 141,328 (87.1%) |
+| Speedy Eggbert 1 (1999) | `sb1/eggbert/en`, `de`, `es`, `fr`, `it`, `pt` (each) | 406 + 6 | 127,296 / 141,328 (90.1%) |
 | Speedy Eggbert Demo (1999) | `sb1/eggbert/demo` | 404 + 6 | 122,448 / 141,280 (86.7%) |
 | Speedy Eggbert SE Valueware (1999) | `sb1/eggbert/value` | 406 + 6 | 123,232 / 141,536 (87.1%) |
 | Speedy Blupi 1 June 1998 demo | `sb1/blupi/demo` (own tree since 2026-11-11) | 406 + 5 | 132,672 / 140,784 (94.2%) |
 | Speedy Blupi 2 (2001) | `sb2/blupi/en`, `de`, `fr` (each) | 452 + 5 | 122,240 / 173,072 (70.6%) |
-| Speedy Eggbert 2 (2004) | `sb2/eggbert/en` | 450 + 12 | 136,448 / 172,992 (78.9%) |
+| Speedy Eggbert 2 (2004) | `sb2/eggbert/en` | 451 + 12 | 136,656 / 172,992 (79.0%) |
 
 Notes:
 
@@ -58,34 +63,44 @@ never counts as STRICT, and the byte status stays MISMATCH ([VERIFYING.md](VERIF
 |---|---:|---:|---:|
 | SB1 US | 0 (the 2 standalone certificates are below) | 0 | 14,032 B |
 | SB1 German, French | 2 each: ChangePhase, TreatEventBase | 14,000 | 32 B |
-| Eggbert 1 (each language) | 3: ChangePhase, TreatEventBase, WindowProc | 15,360 | 2,880 B |
+| Eggbert 1 (each language) | 2: ChangePhase, TreatEventBase | 14,000 | 32 B |
 | Eggbert Demo | 4: ChangePhase, TreatEventBase, WindowProc, GetBlupiInfo | 15,456 | 3,376 B |
 | Valueware | 3: ChangePhase, TreatEventBase, WindowProc | 15,456 | 2,848 B |
 | SB1 demo | 4 (variant checker): ChangePhase, QuickIcon, GetBlupiInfo, MockeryDetect | 8,080 | 32 B |
 | Blupi 2 (each language) | 9 | 50,800 | 32 B |
-| Eggbert 2 | 4 | 36,304 | 240 B |
+| Eggbert 2 | 4 | 36,304 | 32 B |
 
 - **SB1 US has two standalone certificates.** ChangePhase (6,928 B) and TreatEventBase (7,072 B)
   are checked by `tools/equivalence.py` on every primary verify, and both passed fresh on
-  2026-10-25 ([STANDALONE.md](STANDALONE.md)). `equivalence_target.py` intentionally declares no
+  2026-12-13 ([STANDALONE.md](STANDALONE.md)). `equivalence_target.py` intentionally declares no
   target tier for the primary. Of the 14,032 uncovered bytes, 14,000 are these two functions; the
   rest are 32 bytes of DirectX import thunks and padding.
-- **The 32-byte remainders** of SB1 German/French and Blupi 2 are that same linker output.
-- **Eggbert 1's remaining bytes** include DoInit (relocations verified, raw comparator
-  RELOC-UNVERIFIED).
-- **The Eggbert Demo's and Valueware's remaining bytes** are DoInit in the same state, and in the
-  demo MockeryDetect, whose instruction order depends on the declaration count
+- [EVIDENCE] In the SB1 retail relinks the last 32 bytes contain four six-byte
+  import jumps followed by eight padding bytes. All 32 bytes match in German
+  and French Blupi and every Eggbert language. US Blupi differs at offsets
+  +14 and +20 because the two DirectPlay import slots are reversed. Decoding the
+  jumps through each image's import table gives the same destinations in order
+  (`DirectSoundCreate`, `DirectDrawCreate`, DPLAYX ordinals 2 and 1). The linker
+  bytes remain outside STRICT function coverage.
+- [EVIDENCE] In all nine retail SB1 builds the remaining differences outside
+  relocations agree exactly in function offset, compiled byte and original byte.
+  `ChangePhase` has 32 differences in two condition sequences. `TreatEventBase`
+  has eight in register choices. Both functions still count in full against STRICT.
+- [EVIDENCE] Eggbert 1 gained `WindowProc`, `DoInit` and the previously unrecorded `CJauge` constructor
+  ([EGGBERT.md](EGGBERT.md)). Eggbert 2 gained `CreateSoundBuffer` ([SB2.md](SB2.md)).
+  Every remaining retail function outside STRICT and FOLDED has a separate equivalence proof.
+- **Eggbert Demo and Valueware** retain the DoInit relocation proof and its raw
+  RELOC-UNVERIFIED status. The demo also has MockeryDetect, whose instruction order depends on the declaration count
   ([EGGBERT_DEMO.md](EGGBERT_DEMO.md), [EGGBERT_VALUE.md](EGGBERT_VALUE.md)).
-- **The SB1 demo's four certificates** (2026-11-12) are checked by `tools/equivalence_variant.py`
+- **The SB1 demo's four certificates** (rechecked 2026-12-13) are checked by `tools/equivalence_variant.py`
   ([SB1_DEMO.md](SB1_DEMO.md)); its remaining 32 bytes are thunks.
-- **Eggbert 2's 240 bytes** are CreateSoundBuffer (208 B, an `[OPEN]` sound.cpp line difference;
-  docs/SB2.md) plus 32 bytes of thunks.
 
 ## 3. Whole image
 
-**Fresh relinks (2026-10-25).** These are the stage 1 regression-gate relinks
-(`tools/regression_gate.py`): the verified objects in the oracle-derived TU order, compared statically
-with each original.
+**Fresh relinks (2026-12-13, except Eggbert Demo and Valueware).** These are the regression-gate relinks
+(`tools/regression_gate.py`). The verified objects follow the original TU anchors
+except for the [Eggbert 1 comparison order](EGGBERT.md#retail-inventory-audit-2026-12-13).
+All comparisons are static.
 
 - **The primary relink runs under the historical host clock** (`--historical-host`). It is
   `557ca92e…3533`, unchanged.
@@ -96,14 +111,35 @@ with each original.
 
 | Executable | File size (orig / relink) | Same-offset differing bytes | Byte-exact sections | `.data` equal bytes, virtual-size delta | Accepted functions at original RVA |
 |---|---|---:|---|---|---:|
-| SB1 US | 535,552 / 535,552 | 121,401 | `.rsrc` | 329,727 / 329,728, 0 | 131 / 412 |
-| SB1 German, French | 538,112 / 538,112 | 26,261 each | `.rsrc` | 329,715 / 329,728, 0 | 394 / 412 |
-| Eggbert 1 (en, de, es, it, pt; fr) | equal for each language | 26,625; fr 26,553 | none (`.rsrc` differs in timestamps only, doc) | 329,202 / 329,216, 0 | 390 / 408 |
-| Eggbert Demo | 534,528 / 534,528 | 96,755 | none (`.rsrc` differs in timestamps only, fresh) | 329,202 / 329,216, 0 | 158 / 409 |
-| Valueware | 534,528 / 534,528 | 26,367 | none (`.rsrc` differs in timestamps only, fresh) | 329,204 / 329,216, 0 | 392 / 411 |
-| SB1 demo (2026-11-11, fresh) | 533,504 / 533,504 | 135,793 | none (`.rsrc` differs in timestamps only) | 328,685 / 328,704, +32 | 90 / 410 |
+| SB1 US | 535,552 / 535,552 | 121,401 | `.rsrc` | 329,727 / 329,728, 0 | 131 / 413 |
+| SB1 German, French | 538,112 / 538,112 | 26,261 each | `.rsrc` | 329,715 / 329,728, 0 | 395 / 413 |
+| Eggbert 1 (each language) | equal for each language | 26,372 each | none (`.rsrc` differs in timestamps only) | 329,202 / 329,216, 0 | 393 / 412 |
+| Eggbert Demo | 534,528 / 534,528 | 96,755 | none (`.rsrc` differs in timestamps only, 2026-11-11) | 329,202 / 329,216, 0 | 158 / 409 |
+| Valueware | 534,528 / 534,528 | 26,367 | none (`.rsrc` differs in timestamps only, 2026-11-11) | 329,204 / 329,216, 0 | 392 / 411 |
+| SB1 demo (2026-12-13) | 533,504 / 533,504 | 135,793 | none (`.rsrc` differs in timestamps only) | 328,685 / 328,704, +32 | 91 / 411 |
 | Blupi 2 (each language) | equal for each language | 47,503 | `.rdata` | 347,915 / 349,184, 0 | 339 / 456 |
-| Eggbert 2 | 602,624 / 602,624 | 164,336 | `.rsrc` | 347,487 / 363,520, 0 | 87 / 461 |
+| Eggbert 2 | 602,624 / 602,624 | 164,328 | `.rsrc` | 347,487 / 363,520, 0 | 87 / 462 |
+
+[EVIDENCE] The nine retail SB1 linker maps and the June demo map now account for every accepted symbol. Both
+`CEvent::NetDraw` and `CEvent::DrawMap` match one 48-byte slot with two verified
+calls. `ChangeButtons` calls `DrawMap` and only that symbol survives in all ten
+maps. Recording it once under the live name leaves all verifier reports and
+coverage unchanged. This identifies the rebuilt symbol. The original source
+name remains unknown.
+
+[EVIDENCE] In all six Eggbert 1 relinks, `WindowProc` starts at its original RVA.
+Excluding timestamps, switching `blupi.cpp` to RTM changed only the three padding
+bytes at file offsets `0xe1d`–`0xe1f`. All three now match the original.
+
+[EVIDENCE] The subsequent [event changes](EGGBERT.md) corrected 247 bytes in
+`ChangePhase` and three padding bytes in `TreatEventBase` per Eggbert 1 executable.
+These were the only non-timestamp changes in each relink. Excluding all 72 timestamp
+fields, each still differs from its original at 26,084 file offsets. The two
+functions still have 32 and eight differing bytes respectively in object comparison.
+
+[EVIDENCE] Eggbert 2's `CreateSoundBuffer` is STRICT in the object comparison. The
+ordinary link places it at RVA `0x2a250`, 32 bytes before its original address. All
+changes in the relinked `.text` relative to the previous build fall within this function.
 
 **Causes** (doc):
 

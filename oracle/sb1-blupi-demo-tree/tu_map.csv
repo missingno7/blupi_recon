@@ -221,7 +221,7 @@ rva,size,tu,confidence,best_source,status,evidence
 0x16b40,48,event.cpp,derived,sb2:event.cpp,,"[EVIDENCE] Demo static inventory derived from US, audited against complete COFF matches/call sites; acceptance is target verifier only."
 0x16b70,240,event.cpp,derived,sb2:event.cpp,,"[EVIDENCE] Demo static inventory derived from US, audited against complete COFF matches/call sites; acceptance is target verifier only."
 0x16c60,48,event.cpp,derived,sb2:event.cpp,,"[EVIDENCE] Demo static inventory derived from US, audited against complete COFF matches/call sites; acceptance is target verifier only."
-0x16c90,48,event.cpp,derived,sb2:event.cpp:CEvent::NetDraw,,"[EVIDENCE] Demo static inventory derived from US, audited against complete COFF matches/call sites; acceptance is target verifier only."
+0x16c90,48,event.cpp,derived,sb2:event.cpp:CEvent::DrawMap,,"[EVIDENCE] Demo static inventory derived from US, audited against complete COFF matches/call sites; acceptance is target verifier only."
 0x16cc0,112,event.cpp,derived,sb2:event.cpp:AddCheatCode,,"[EVIDENCE] Demo static inventory derived from US, audited against complete COFF matches/call sites; acceptance is target verifier only."
 0x16d30,80,event.cpp,derived,sb2:event.cpp:CEvent::DrawTextCenter,,"[EVIDENCE] Demo static inventory derived from US, audited against complete COFF matches/call sites; acceptance is target verifier only."
 0x16d80,8032,event.cpp,derived,sb2:event.cpp,,"[EVIDENCE] Demo static inventory derived from US, audited against complete COFF matches/call sites; acceptance is target verifier only."

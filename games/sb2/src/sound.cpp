@@ -1,6 +1,7 @@
 // sound.cpp
 //
 
+#include <windows.h>
 #include <dsound.h>
 #include <stdio.h>
 #include "sound.h"

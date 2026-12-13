@@ -65,6 +65,18 @@
     }
   },
   "sdk": {
+    "dx7": {
+      "root": "C:\\tools\\dx7sdk",
+      "release": "DirectX 7 SDK (Eggbert 2 sound headers only)",
+      "files": {
+        "include": {
+          "INCLUDE/DSOUND.H": "2318e30c73d68739011648b52f198d8e1174a0a9382928f6496cd016d4dae6e0",
+          "INCLUDE/D3DTYPES.H": "d5985c15c245110a6479bdd469083465126c6c499ccf0e107c193b5951b2d100",
+          "INCLUDE/D3DVEC.INL": "f041f307b41aa6caaa0a5f5ad2bbbd2e9690b73c0677f29ddfe7d30933589f04",
+          "INCLUDE/DDRAW.H": "48f1cb4499591694daeaff7859e6570b1489e2f6c5f36b5c4bf6dce7647c0b39"
+        }
+      }
+    },
     "dx5": {
       "root": "C:\\tools\\dx5sdk",
       "release": "DirectX 5 SDK",

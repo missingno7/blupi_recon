@@ -212,11 +212,11 @@
 0x16950,278,event.cpp,bracketed,sb2:event.cpp,strict,[EVIDENCE] bracketed by unique source anchors in TU block; [EVIDENCE] integrated STRICT code and relocation match for ?CreateButtons@CEvent@@IAEHXZ in src/event.cpp object.
 0x16a70,494,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x16c60,119,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
-0x16ce0,78,event.cpp,anchored,sb2:event.cpp:CEvent::NetSendLobby,strict,"[EVIDENCE] Integrated STRICT code and relocation match for CEvent::NetSendLobby in src/event.cpp. At 0x16e80, DrawMap has the same body and target; only NetDraw is accepted."
+0x16ce0,78,event.cpp,anchored,sb2:event.cpp:CEvent::NetSendLobby,strict,"[EVIDENCE] Integrated STRICT code and relocation match for CEvent::NetSendLobby in src/event.cpp."
 0x16d30,43,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x16d60,230,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x16e50,48,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
-0x16e80,36,event.cpp,anchored,sb2:event.cpp:CEvent::NetDraw,strict,"[EVIDENCE] Integrated STRICT code and relocation match for CEvent::NetDraw in src/event.cpp. At 0x16e80, DrawMap has the same body and target; only NetDraw is accepted."
+0x16e80,36,event.cpp,anchored,sb2:event.cpp:CEvent::DrawMap,strict,"[EVIDENCE] ChangeButtons calls DrawMap. Both DrawMap and NetDraw match this body STRICT, and only DrawMap survives the relink."
 0x16eb0,109,event.cpp,anchored,sb2:event.cpp:AddCheatCode,strict,"[EVIDENCE] unique cmpfunc location from sb2:event.cpp (112 bytes, RELOC-UNVERIFIED); AddCheatCode; [EVIDENCE] integrated STRICT code and relocation match for ?AddCheatCode@@YAXPAD0@Z in src/event.cpp object."
 0x16f20,74,event.cpp,anchored,sb2:event.cpp:CEvent::DrawTextCenter,strict,"[EVIDENCE] unique cmpfunc location from sb2:event.cpp (80 bytes, RELOC-UNVERIFIED); CEvent::DrawTextCenter; calls: 0x1f1f0,0x237a0; [EVIDENCE] integrated STRICT code and relocation match for ?DrawTextCenter@CEvent@@IAEXHHHH@Z in src/event.cpp object."
 0x16f70,7419,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
@@ -268,7 +268,7 @@
 0x1cb20,21,event.cpp,bracketed,sb2:event.cpp,strict,[EVIDENCE] bracketed by unique source anchors in TU block; [EVIDENCE] integrated STRICT code and relocation match for ?ChatFlush@CEvent@@IAEXXZ in src/event.cpp object.
 0x1cb40,76,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x1cb90,123,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
-0x1cc10,343,event.cpp,anchored,sb2:event.cpp:CEvent::ChatSend,strict,"[EVIDENCE] Integrated STRICT code and relocation match for CEvent::ChatSend in src/event.cpp. At 0x16e80, DrawMap has the same body and target; only NetDraw is accepted."
+0x1cc10,343,event.cpp,anchored,sb2:event.cpp:CEvent::ChatSend,strict,"[EVIDENCE] Integrated STRICT code and relocation match for CEvent::ChatSend in src/event.cpp."
 0x1cd70,389,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x1cf00,83,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x1cf60,586,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block

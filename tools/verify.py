@@ -129,11 +129,11 @@ def compile_units(manifest: dict[str, Any], substitutions: dict[str, Path]) -> l
         source = source_tree.compile_source(manifest, tree, canonical, substitutions.get(canonical))
         obj = obj_dir / f"{index:02d}_{Path(canonical).stem}.obj"
         command = [sys.executable, str(ROOT / "tools" / "msvc.py"), str(source),
-                   "--tree", tool["tree"], "--out", str(obj), "--cwd", str(ROOT),
+                   "--tree", unit.get("compiler_tree", tool["tree"]), "--out", str(obj), "--cwd", str(ROOT),
                    "--log-dir", str(BUILD / "logs")]
         if unit.get("build_path"):
             command.extend(["--build-path", unit["build_path"]])
-        includes = [tree] + [Path(p) for p in tool.get("include_dirs", [])]
+        includes = [tree] + [Path(p) for p in source_tree.include_dirs(manifest, canonical)]
         if source.parent != tree:
             includes.insert(0, source.parent)
         for include in includes:
@@ -484,6 +484,11 @@ def main() -> int:
         print("compiler SHA-256:")
         for name, path in zip(("cl.exe", "c1xx.dll", "c2.exe"), clean_hashes):
             print(f"  {name}: {hash_file(path)}")
+        for unit in manifest["translation_units"]:
+            if "compiler_tree" in unit:
+                print(f"{unit['source']} compiler SHA-256 ({unit['compiler_tree']}):")
+                for path in tool_hash_paths(unit["compiler_tree"]):
+                    print(f"  {path.name}: {hash_file(path)}")
         warn_line_endings(source_root(manifest))
         safe_clean_build()
         units = compile_units(manifest, substitutions)

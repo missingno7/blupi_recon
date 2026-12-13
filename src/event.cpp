@@ -1732,8 +1732,12 @@ BOOL CEvent::DrawButtons()
 			else
 			{
 				strcpy(text, m_filenameBuffer[i]);
+#if _EGAMES // 1.1 uses VC5 RTM here. The inline index matches its split-title loads.
+				text[line2 - m_filenameBuffer[i]] = '\0';
+#else
 				int cutLength = line2 - m_filenameBuffer[i];
 				text[cutLength] = '\0';
+#endif
 				pos.y -= DIMTEXTY / 2;
 				DrawTextLeft(m_pPixmap, pos, text, m_fileIndex == i ? FONTSELECTED : FONTWHITE);
 				pos.y += DIMTEXTY;
@@ -2544,7 +2548,7 @@ OutputNetDebug("CEvent::ChangePhase [Read error]\r\n");
 		m_pNetwork->EnumProviders();
 		m_nbFiles = m_pNetwork->GetNbProviders();
 		m_filePageOffset = 0;
-		m_fileIndex = 0;
+		m_fileIndex = m_filePageOffset;
 		bHide = FALSE;
 		if (m_filePageOffset == 0) bHide = TRUE;
 		SetHide(WM_BUTTON10, bHide);
@@ -2571,7 +2575,7 @@ OutputNetDebug("CEvent::ChangePhase [Read error]\r\n");
 	{
 		m_nbFiles = m_pNetwork->GetNbSessions();
 		m_filePageOffset = 0;
-		m_fileIndex = 0;
+		m_fileIndex = m_filePageOffset;
 		bHide = FALSE;
 		if (m_filePageOffset == 0) bHide = TRUE;
 		SetHide(WM_BUTTON10, bHide);

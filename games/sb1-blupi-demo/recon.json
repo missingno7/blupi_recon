@@ -1491,7 +1491,7 @@
       "tu": "games/sb1-blupi-demo/src/event.cpp"
     },
     {
-      "symbol": "?NetDraw@CEvent@@IAEXXZ",
+      "symbol": "?DrawMap@CEvent@@QAEXXZ",
       "rva": "0x00016c90",
       "size": 48,
       "tu": "games/sb1-blupi-demo/src/event.cpp"
@@ -2826,8 +2826,8 @@
       "reason": "[EVIDENCE] RVA 0x108a0 is owned and accepted under decnet.cpp; the identical decmove.cpp candidate is a duplicate source copy, not a second target function."
     },
     {
-      "symbol": "?DrawMap@CEvent@@QAEXXZ",
-      "reason": "[EVIDENCE] Same 48-byte body and target RVA 0x16e80 as CEvent::NetDraw; accept the shared code once under NetDraw while source identity remains ambiguous."
+      "symbol": "?NetDraw@CEvent@@IAEXXZ",
+      "reason": "[EVIDENCE] The linker map retains CEvent::DrawMap at 0x16c90. Both methods match the same 48-byte body. Count the live symbol once."
     }
   ]
 }

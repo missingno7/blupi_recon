@@ -30,7 +30,7 @@
   "payload_sha256": "dc9ec6f7d711fb659e64736b0eebac5d84db1e717654de246d4ede513aac13be",
   "oracle_sha256": "06faf60adf7585ade95dbeeeedcf0fc5e58decb46ef08d8e0adf111f34053fd7",
   "oracle_function_sha256": "5e9ce7ed1fd69ac14cdecf159c7c9f2254a38c4877fac7a604a8af844c527a15",
-  "checker_sha256": "b9da23ac390f50484fdefa537b4492a06f6c35a1584f531b155924798f9c6f22",
+  "checker_sha256": "71162cd1b0b49ac7ab27dee305143031a408628e7a49bd32751e38b6ed7b3a32",
   "variant_checker_sha256": "fab2b12d15b8eb6d641294a9f070b279237a73a1893dd8fab99da5488c9e5855",
   "variant": {
     "sb1_getter_identity": "absent: no object defines or references ?GetTrueColorBack@CPixmap@@QAEHXZ"
@@ -41,7 +41,7 @@
   "crt_library_sha256": "4ae22c6f35a87c55c453ad388ada649ea3ba190614be3d1ab95935ba0faa7416",
   "inventory_sha256": {
     "functions.csv": "afc89b3e322a49627dd207dc507e1efa0215223498e90a0e32d0f1fc0f82ad23",
-    "tu_map.csv": "4de225e50472d7e781eedf7f3694b795819e1d69378d1ccbab9832fe018a0a56"
+    "tu_map.csv": "f4099bcb1feeac2437993217122901569f4180a51aa36be8fb00e44a5d5730a4"
   },
   "crt_target_identity": {},
   "checks": {

@@ -35,7 +35,8 @@ code. The same sources also drive a native SDL3 port for Windows, Linux and Andr
 ```
 
 - **`build.py`** builds one executable from its reconstructed source. It needs VC5 SP3/RTM and the
-  DirectX 5 SDK under `C:\tools`, plus Python with pefile.
+  DirectX 5 SDK under `C:\tools`, plus Python with pefile. Eggbert 2 also needs the
+  DirectX 7 headers for `sound.cpp`.
 - **`verify.py`** verifies one target against its original. It also needs the original under
   `assets/` and Capstone.
 

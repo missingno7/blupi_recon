@@ -3,8 +3,9 @@
 VC5 searches a quoted include beside the including file before /I directories.
 An overlay /I alone therefore cannot override headers of a shared TU. Compile
 overlaid targets from a private, complete tree; targets without overlays keep
-their original paths. This module changes no source bytes or compiler options.
+their original paths. SDK header selection follows the supplying file.
 """
+import json
 from pathlib import Path
 import shutil
 import uuid
@@ -29,6 +30,22 @@ def resolve(manifest, canonical):
     relative = path.relative_to(base_root(manifest))
     return next((root / relative for root in reversed(roots(manifest))
                  if (root / relative).is_file()), path)
+
+
+def source_sdk(manifest, canonical):
+    """Look up the edition source, even when testing a scratch substitution."""
+    sdks = manifest["toolchain"].get("source_sdks", {})
+    if sdks:
+        return sdks.get(resolve(manifest, canonical).relative_to(ROOT).as_posix())
+
+
+def include_dirs(manifest, canonical):
+    dirs = manifest["toolchain"].get("include_dirs", [])
+    sdk = source_sdk(manifest, canonical)
+    if not sdk:
+        return dirs
+    pins = json.loads((ROOT / "toolchains.json").read_text(encoding="utf-8"))
+    return [str(Path(pins["sdk"][sdk]["root"]) / "INCLUDE"), *dirs]
 
 
 def prepare(manifest, work):

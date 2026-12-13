@@ -1,15 +1,18 @@
 rva,size,tu,confidence,best_source,status,evidence
 0x1000,37,blupi.cpp,anchored,sb2:blupi.cpp:GetNum,strict,"[EVIDENCE] unique cmpfunc location from sb2:blupi.cpp (48 bytes, STRICT); GetNum"
-0x1030,673,blupi.cpp,bracketed,sb2:blupi.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
+0x1030,656,blupi.cpp,bracketed,sb2:blupi.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block. [EVIDENCE] Eggbert ReadConfig ends at the final RET before the next anchor.
 0x12c0,528,blupi.cpp,bracketed,sb2:blupi.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x14d0,203,blupi.cpp,bracketed,sb2:blupi.cpp,strict,[EVIDENCE] bracketed by unique source anchors in TU block; [EVIDENCE] integrated STRICT code and relocation match for ?SetDecor@@YAXXZ in src/blupi.cpp object.
 0x15a0,34,blupi.cpp,anchored,sb2:blupi.cpp:RestoreGame,strict,"[EVIDENCE] unique cmpfunc location from sb2:blupi.cpp (48 bytes, RELOC-UNVERIFIED); RestoreGame; calls: 0x166b0; [EVIDENCE] integrated STRICT code and relocation match for ?RestoreGame@@YAHXZ in src/blupi.cpp object."
 0x15d0,18,blupi.cpp,anchored,sb2:blupi.cpp:FlushGame,strict,"[EVIDENCE] unique cmpfunc location from sb2:blupi.cpp (32 bytes, RELOC-UNVERIFIED); FlushGame; [EVIDENCE] integrated STRICT code and relocation match for ?FlushGame@@YAHXZ in src/blupi.cpp object."
+0x15f0,1360,blupi.cpp,anchored,sb1/blupi/us:blupi.cpp:WindowProc,none,[EVIDENCE] unique US code signature and both switch tables (derive_target.py)
 0x1b40,234,blupi.cpp,anchored,sb2:blupi.cpp:FinishObjects,strict,"[EVIDENCE] unique cmpfunc location from sb2:blupi.cpp (240 bytes, RELOC-UNVERIFIED); FinishObjects; calls: 0x1c210,0x20450,0x23bb0; [EVIDENCE] integrated STRICT code and relocation match for ?FinishObjects@@YAXXZ in src/blupi.cpp object."
+0x1c30,52,blupi.cpp,anchored,sb1/blupi/us:blupi.cpp:TimerStep,none,[EVIDENCE] Unique US and Eggbert signature through alignment to the next mapped entry (derive_target.py).
 0x1c70,197,blupi.cpp,anchored,sb2:blupi.cpp:InitFail,strict,"[EVIDENCE] unique cmpfunc location from sb2:blupi.cpp (208 bytes, STRICT); InitFail; imports: USER32.dll; calls: 0x01b60"
 0x1d40,204,blupi.cpp,bracketed,sb2:blupi.cpp,strict,[EVIDENCE] bracketed by unique source anchors in TU block; [EVIDENCE] integrated STRICT code and relocation match for ?Benchmark@@YAHXZ in src/blupi.cpp object.
 0x1e10,191,blupi.cpp,anchored,sb2:blupi.cpp:WinMain,strict,"[EVIDENCE] unique cmpfunc location from sb2:blupi.cpp (192 bytes, RELOC-UNVERIFIED); WinMain; imports: WINMM.dll,USER32.dll; calls: 0x01ef0,0x01d60; [EVIDENCE] integrated STRICT code and relocation match for _WinMain@16 in src/blupi.cpp object."
 0x1ed0,2801,blupi.cpp,bracketed,sb2:blupi.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
+0x29d0,63,button.cpp,anchored,sb1/blupi/us:button.cpp:CButton::CButton,none,[EVIDENCE] Unique US and Eggbert signature through alignment to the next mapped entry (derive_target.py).
 0x2a10,161,button.cpp,bracketed,sb2:button.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x2ac0,45,button.cpp,anchored,sb2:button.cpp:CButton::SetIconMenu,strict,"[EVIDENCE] unique cmpfunc location from sb2:button.cpp (48 bytes, STRICT); CButton::SetIconMenu"
 0x2af0,48,button.cpp,anchored,sb2:button.cpp:CButton::SetToolTips,strict,"[EVIDENCE] unique cmpfunc location from sb2:button.cpp (48 bytes, STRICT); CButton::SetToolTips"
@@ -212,11 +215,11 @@ rva,size,tu,confidence,best_source,status,evidence
 0x16930,278,event.cpp,bracketed,sb2:event.cpp,strict,[EVIDENCE] bracketed by unique source anchors in TU block; [EVIDENCE] integrated STRICT code and relocation match for ?CreateButtons@CEvent@@IAEHXZ in src/event.cpp object.
 0x16a50,494,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x16c40,119,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
-0x16cc0,78,event.cpp,anchored,sb2:event.cpp:CEvent::NetSendLobby,strict,"[EVIDENCE] Integrated STRICT code and relocation match for CEvent::NetSendLobby in src/event.cpp. At 0x16e80, DrawMap has the same body and target; only NetDraw is accepted."
+0x16cc0,78,event.cpp,anchored,sb2:event.cpp:CEvent::NetSendLobby,strict,[EVIDENCE] Integrated STRICT code and relocation match for CEvent::NetSendLobby in src/event.cpp.
 0x16d10,43,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x16d40,230,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x16e30,48,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
-0x16e60,36,event.cpp,anchored,sb2:event.cpp:CEvent::NetDraw,strict,"[EVIDENCE] Integrated STRICT code and relocation match for CEvent::NetDraw in src/event.cpp. At 0x16e80, DrawMap has the same body and target; only NetDraw is accepted."
+0x16e60,36,event.cpp,anchored,sb2:event.cpp:CEvent::DrawMap,strict,"[EVIDENCE] ChangeButtons calls DrawMap. Both DrawMap and NetDraw match this body STRICT, and only DrawMap survives the relink."
 0x16e90,109,event.cpp,anchored,sb2:event.cpp:AddCheatCode,strict,"[EVIDENCE] unique cmpfunc location from sb2:event.cpp (112 bytes, RELOC-UNVERIFIED); AddCheatCode; [EVIDENCE] integrated STRICT code and relocation match for ?AddCheatCode@@YAXPAD0@Z in src/event.cpp object."
 0x16f00,74,event.cpp,anchored,sb2:event.cpp:CEvent::DrawTextCenter,strict,"[EVIDENCE] unique cmpfunc location from sb2:event.cpp (80 bytes, RELOC-UNVERIFIED); CEvent::DrawTextCenter; calls: 0x1f1f0,0x237a0; [EVIDENCE] integrated STRICT code and relocation match for ?DrawTextCenter@CEvent@@IAEXHHHH@Z in src/event.cpp object."
 0x16f50,7419,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
@@ -233,8 +236,8 @@ rva,size,tu,confidence,best_source,status,evidence
 0x191d0,7,event.cpp,anchored,sb2:event.cpp:CEvent::IsMulti,strict,"[EVIDENCE] unique cmpfunc location from sb2:event.cpp (16 bytes, STRICT); CEvent::IsMulti"
 0x191e0,71,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x19230,59,event.cpp,anchored,sb2:event.cpp:CEvent::SetMission,strict,"[EVIDENCE] unique cmpfunc location from sb2:event.cpp (64 bytes, STRICT); CEvent::SetMission"
-0x19270,113,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
-0x19280,6919,event.cpp,bracketed,sb2:event.cpp:CEvent::ChangePhase,none,"[EVIDENCE] references literal ""CEvent::ChangePhase [LoadImages]""; movie path; sound path; imports: WINMM.dll,USER32.dll"
+0x19270,6,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block. [EVIDENCE] Eggbert CheckWorld1 ends at the final RET before the next anchor.
+0x19280,6925,event.cpp,bracketed,sb2:event.cpp:CEvent::ChangePhase,none,"[EVIDENCE] references literal ""CEvent::ChangePhase [LoadImages]""; movie path; sound path; imports: WINMM.dll,USER32.dll. [EVIDENCE] Eggbert ChangePhase ends at the final RET before the next anchor."
 0x1ad90,7,event.cpp,anchored,sb2:event.cpp:CEvent::GetPhase,strict,"[EVIDENCE] unique cmpfunc location from sb2:event.cpp (16 bytes, STRICT); CEvent::GetPhase"
 0x1ada0,59,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x1ade0,77,event.cpp,anchored,sb2:event.cpp:CEvent::MovieToStart,similar,"[EVIDENCE] unique cmpfunc location from sb2:event.cpp (80 bytes, RELOC-UNVERIFIED); CEvent::MovieToStart; calls: 0x18db0,0x1c0b0,0x19310"
@@ -268,23 +271,23 @@ rva,size,tu,confidence,best_source,status,evidence
 0x1ca90,21,event.cpp,bracketed,sb2:event.cpp,strict,[EVIDENCE] bracketed by unique source anchors in TU block; [EVIDENCE] integrated STRICT code and relocation match for ?ChatFlush@CEvent@@IAEXXZ in src/event.cpp object.
 0x1cab0,76,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x1cb00,123,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
-0x1cb80,343,event.cpp,anchored,sb2:event.cpp:CEvent::ChatSend,strict,"[EVIDENCE] Integrated STRICT code and relocation match for CEvent::ChatSend in src/event.cpp. At 0x16e80, DrawMap has the same body and target; only NetDraw is accepted."
+0x1cb80,343,event.cpp,anchored,sb2:event.cpp:CEvent::ChatSend,strict,[EVIDENCE] Integrated STRICT code and relocation match for CEvent::ChatSend in src/event.cpp.
 0x1cce0,389,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x1ce70,83,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x1ced0,586,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x1d120,24,event.cpp,bracketed,sb2:event.cpp,strict,[EVIDENCE] bracketed by unique source anchors in TU block; [EVIDENCE] integrated STRICT code and relocation match for ?GetLastMousePos@CEvent@@QAE?AUtagPOINT@@XZ in src/event.cpp object.
 0x1d140,89,event.cpp,bracketed,sb2:event.cpp,strict,[EVIDENCE] bracketed by unique source anchors in TU block; [EVIDENCE] integrated STRICT code and relocation match for ?TreatEvent@CEvent@@QAEHIIJ@Z in src/event.cpp object.
 0x1d1a0,6616,event.cpp,bracketed,sb2:event.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
+0x1ed40,21,jauge.cpp,anchored,sb1/blupi/us:jauge.cpp:CJauge::CJauge,none,[EVIDENCE] Unique US and Eggbert signature through alignment to the next mapped entry (derive_target.py).
+0x1ed60,1,jauge.cpp,bracketed,jauge.cpp:CJauge::~CJauge,strict,[EVIDENCE] Shared destructor occupies CJauge's slot at 0x1ed60. CMenu::CMenu and CMenu::Delete are adjacent.
 0x1ed70,83,jauge.cpp,anchored,sb2:jauge.cpp:CJauge::Create,strict,"[EVIDENCE] unique cmpfunc location from sb2:jauge.cpp (96 bytes, STRICT); CJauge::Create"
 0x1edd0,255,jauge.cpp,bracketed,sb2:jauge.cpp,none,[EVIDENCE] bracketed by unique source anchors in TU block
 0x1eed0,4,jauge.cpp,anchored,sb2:jauge.cpp:CJauge::GetLevel,strict,"[EVIDENCE] unique cmpfunc location from sb2:jauge.cpp (16 bytes, STRICT); CJauge::GetLevel"
 0x1eee0,38,jauge.cpp,anchored,sb2:jauge.cpp:CJauge::SetLevel,strict,"[EVIDENCE] unique cmpfunc location from sb2:jauge.cpp (48 bytes, STRICT); CJauge::SetLevel"
 0x1ef10,4,jauge.cpp,anchored,sb2:jauge.cpp:CJauge::GetType,strict,"[EVIDENCE] unique cmpfunc location from sb2:jauge.cpp (16 bytes, STRICT); CJauge::GetType"
 0x1ef20,24,jauge.cpp,anchored,sb2:jauge.cpp:CJauge::SetType,strict,"[EVIDENCE] unique cmpfunc location from sb2:jauge.cpp (32 bytes, STRICT); CJauge::SetType"
-0x20be0,4,network.cpp,anchored,sb2:network.cpp:CNetwork::GetNbSessions,strict,"[EVIDENCE] Shared getter lies in CNetwork's source-order slot between the independently located EnumSessions (0x20b30) and GetSessionName (0x20bf0) bodies; all six Eggbert 1 originals place the same 16 bytes at 0x20be0. Unique identical CJauge::GetHide bytes do not establish physical ownership."
 0x1ef40,24,jauge.cpp,anchored,sb2:jauge.cpp:CJauge::SetHide,strict,"[EVIDENCE] unique cmpfunc location from sb2:jauge.cpp (32 bytes, STRICT); CJauge::SetHide"
 0x1ef60,20,menu.cpp,anchored,sb2:menu.cpp:CMenu::CMenu,strict,"[EVIDENCE] unique cmpfunc location from sb2:menu.cpp (32 bytes, STRICT); CMenu::CMenu"
-0x1ed60,1,menu.cpp,bracketed,sb2:menu.cpp,strict,[EVIDENCE] comparator has masked/ambiguous candidate(s); location/function identity is not unique; [EVIDENCE] integrated STRICT code and relocation match for ??1CMenu@@QAE@XZ in src/menu.cpp object.
 0x1ef80,18,menu.cpp,anchored,sb2:menu.cpp:CMenu::Delete,strict,"[EVIDENCE] unique cmpfunc location from sb2:menu.cpp (32 bytes, STRICT); CMenu::Delete"
 0x1efa0,117,menu.cpp,anchored,sb2:menu.cpp:CMenu::TreatEvent,strict,"[EVIDENCE] unique cmpfunc location from sb2:menu.cpp (144 bytes, RELOC-UNVERIFIED); CMenu::TreatEvent; calls: 0x1f330,0x1f140,0x1f150; [EVIDENCE] integrated STRICT code and relocation match for ?TreatEvent@CMenu@@QAEHIIJ@Z in src/menu.cpp object."
 0x1f030,107,menu.cpp,anchored,sb2:menu.cpp:CMenu::Detect,strict,"[EVIDENCE] unique cmpfunc location from sb2:menu.cpp (112 bytes, STRICT); CMenu::Detect"
@@ -308,6 +311,7 @@ rva,size,tu,confidence,best_source,status,evidence
 0x201b0,357,movie.cpp,anchored,pb:movie.cpp:CMovie::fileOpenMovie,strict,"[EVIDENCE] unique cmpfunc location from pb:movie.cpp (368 bytes, RELOC-UNVERIFIED); CMovie::fileOpenMovie; imports: WINMM.dll,USER32.dll; calls: 0x1f360,0x20200,0x201d0; [EVIDENCE] integrated STRICT code and relocation match for ?fileOpenMovie@CMovie@@IAEHPAXUtagRECT@@PAD@Z in src/movie.cpp object."
 0x20320,128,movie.cpp,anchored,pb:movie.cpp:CMovie::playMovie,strict,"[EVIDENCE] unique cmpfunc location from pb:movie.cpp (128 bytes, STRICT); CMovie::playMovie; imports: WINMM.dll"
 0x203a0,16,movie.cpp,anchored,pb:movie.cpp:CMovie::CMovie,strict,"[EVIDENCE] unique cmpfunc location from pb:movie.cpp (16 bytes, STRICT); CMovie::CMovie"
+0x203b0,5,movie.cpp,anchored,sb1/blupi/us:movie.cpp:CMovie::~CMovie,none,[EVIDENCE] Tail jump to CMovie::termAVI between CMovie::CMovie and Create.
 0x203c0,35,movie.cpp,anchored,pb:movie.cpp:CMovie::Create,strict,"[EVIDENCE] unique cmpfunc location from pb:movie.cpp (48 bytes, STRICT); CMovie::Create; calls: 0x20150"
 0x203f0,3,movie.cpp,anchored,pb:movie.cpp:CMovie::GetEnable,strict,"[EVIDENCE] unique cmpfunc location from pb:movie.cpp (16 bytes, STRICT); CMovie::GetEnable"
 0x20400,171,movie.cpp,anchored,pb:movie.cpp:CMovie::IsExist,strict,"[EVIDENCE] unique cmpfunc location from pb:movie.cpp (176 bytes, RELOC-UNVERIFIED); CMovie::IsExist; calls: 0x1f360,0x23b20,0x23930; [EVIDENCE] integrated STRICT code and relocation match for ?IsExist@CMovie@@QAEHPAD@Z in src/movie.cpp object."
@@ -316,11 +320,14 @@ rva,size,tu,confidence,best_source,status,evidence
 0x20530,916,network.cpp,anchored,sb2:network.cpp:TraceErrorDP,strict,[EVIDENCE] Integrated STRICT code and relocation match for TraceErrorDP in src/network.cpp; see docs/NETWAVE_TU.md.
 0x208d0,31,network.cpp,anchored,sb2:network.cpp:CNetwork::CNetwork,strict,[EVIDENCE] Integrated STRICT code and relocation match for CNetwork::CNetwork in src/network.cpp; see docs/NETWAVE_TU.md.
 0x208f0,36,network.cpp,anchored,sb2:network.cpp:CNetwork::~CNetwork,strict,[EVIDENCE] Integrated STRICT code and relocation match for CNetwork::~CNetwork in src/network.cpp; see docs/NETWAVE_TU.md.
+0x20920,112,network.cpp,anchored,sb1/blupi/us:network.cpp:EnumProvidersCallback,none,[EVIDENCE] Unique US and Eggbert signature through alignment to the next mapped entry (derive_target.py).
 0x20990,76,network.cpp,anchored,sb2:network.cpp:CNetwork::EnumProviders,strict,[EVIDENCE] Integrated STRICT code and relocation match for CNetwork::EnumProviders in src/network.cpp; see docs/NETWAVE_TU.md.
 0x209e0,36,network.cpp,anchored,sb2:network.cpp:CNetwork::GetProviderName,strict,[EVIDENCE] Integrated STRICT code and relocation match for CNetwork::GetProviderName in src/network.cpp; see docs/NETWAVE_TU.md.
 0x20a10,111,network.cpp,anchored,sb2:network.cpp:CNetwork::CreateProvider,strict,[EVIDENCE] Integrated STRICT code and relocation match for CNetwork::CreateProvider in src/network.cpp; see docs/NETWAVE_TU.md.
 0x20a80,35,network.cpp,anchored,sb2:network.cpp:CNetwork::FreeProviderList,strict,[EVIDENCE] Integrated STRICT code and relocation match for CNetwork::FreeProviderList in src/network.cpp; see docs/NETWAVE_TU.md.
+0x20ab0,127,network.cpp,anchored,sb1/blupi/us:network.cpp:EnumSessionsCallback,none,[EVIDENCE] Unique US and Eggbert signature through alignment to the next mapped entry (derive_target.py).
 0x20b30,163,network.cpp,anchored,sb2:network.cpp:CNetwork::EnumSessions,strict,[EVIDENCE] Integrated STRICT code and relocation match for CNetwork::EnumSessions in src/network.cpp; see docs/NETWAVE_TU.md.
+0x20be0,4,network.cpp,anchored,sb2:network.cpp:CNetwork::GetNbSessions,strict,[EVIDENCE] Shared getter lies in CNetwork's source-order slot between the independently located EnumSessions (0x20b30) and GetSessionName (0x20bf0) bodies; all six Eggbert 1 originals place the same 16 bytes at 0x20be0. Unique identical CJauge::GetHide bytes do not establish physical ownership.
 0x20bf0,36,network.cpp,anchored,sb2:network.cpp:CNetwork::GetSessionName,strict,[EVIDENCE] Integrated STRICT code and relocation match for CNetwork::GetSessionName in src/network.cpp; see docs/NETWAVE_TU.md.
 0x20c20,237,network.cpp,inferred,sb2:network.cpp,none,[HYPOTHESIS] placed by TU block/source order; calls: 0x205d0
 0x20d10,35,network.cpp,anchored,sb2:network.cpp:CNetwork::FreeSessionList,strict,[EVIDENCE] Integrated STRICT code and relocation match for CNetwork::FreeSessionList in src/network.cpp; see docs/NETWAVE_TU.md.

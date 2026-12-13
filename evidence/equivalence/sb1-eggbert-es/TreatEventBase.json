@@ -56,12 +56,6 @@
         "count": 17,
         "bytes": "0x1b34"
       }
-    ],
-    "padding": [
-      [
-        "0x1abd",
-        "0x1ac0"
-      ]
     ]
   },
   "scope": "static-local-equivalence",
@@ -72,21 +66,21 @@
     "Equivalence covers defined memory effects, branch outcomes, identical call targets/arguments and ABI returns; timing, faults on invalid memory and intermediate scratch-register/flags observation are excluded.",
     "Relocation evidence proves target identities, not behavioral equivalence of unmatched callees. File-enumeration CRT identities use unique complete signatures in the pinned library."
   ],
-  "payload_sha256": "b12686b6dba5db3fc73495850c2463d7b5003a8d64e00a7fb40286d73276a169",
+  "payload_sha256": "53a37dcbf548734710837ed7e13ec6653fa5ba3eb8e347466f4598cb0316f338",
   "oracle_sha256": "17bd1229a7b9fdf8746d20c03cbefc4f8ee8ddc533f183298861b989e76144d8",
   "oracle_function_sha256": "eaa12cd27282d4e0e4c53e412805cc75a168509a26a77c08266685b991d62f73",
-  "checker_sha256": "b9da23ac390f50484fdefa537b4492a06f6c35a1584f531b155924798f9c6f22",
+  "checker_sha256": "71162cd1b0b49ac7ab27dee305143031a408628e7a49bd32751e38b6ed7b3a32",
   "comparator_sha256": "626dc44465e5dcf719fc465a537899bbadb4b5c4f21761efbc89475ce950edbf",
   "comparator_wrapper_sha256": "ae663881d257785e3f7f6729080c0982e5b25034cd870988bfa2330d3b5ef2dc",
   "capstone_version": "5.0.3",
   "crt_library_sha256": "3b5f43e920c37c8da086b0d3ef0396e6517d44fcdcb4e7d03a6058620bc13ee3",
   "inventory_sha256": {
-    "functions.csv": "d9ba2374b699d5523c2a19e92809793f26c86bd01662a76e08a62abe99c896ca",
-    "tu_map.csv": "eefd0959ee4b47daed1268d3e92bd22570200530880f29fcf6c003329553c33b"
+    "functions.csv": "e8d820323c7345ff9b7ac1409e1ac7f64f56c6a2dbe0db046ea4530cba311d97",
+    "tu_map.csv": "213bc0ad4b2514520d5b0fbc3562cece27009047ab8cfc15d4bbbeca93ad8b82"
   },
   "crt_target_identity": {},
   "checks": {
-    "differing_bytes": 11,
+    "differing_bytes": 8,
     "nonrelocation_difference_ranges": [
       [
         "0x41b",
@@ -119,13 +113,9 @@
       [
         "0x6ff",
         "0x700"
-      ],
-      [
-        "0x1abd",
-        "0x1ac0"
       ]
     ],
-    "difference_values_sha256": "dbd8d1ff43922ddf69ed3e196111167482bf706eb5285c1acec3cbfbc66faff7",
+    "difference_values_sha256": "0d5dd5e3aa53e204d3a5962e9d382226b923939943c161c6d080fcd25a5b2b84",
     "cfg": {
       "code_end": "0x19d8",
       "sides": [
@@ -316,12 +306,7 @@
           }
         }
       ],
-      "padding": [
-        [
-          "0x1abd",
-          "0x1ac0"
-        ]
-      ],
+      "padding": [],
       "theorem": "all direct/fallthrough/table edges stay within decoded code; bounded table reads exclude padding"
     },
     "primary_lemma_checker_sha256": "3495694ba4ebac9cd2601fa594d98deb8b177f4ded505946061494905899045d",
@@ -350,12 +335,12 @@
       }
     ],
     "verified_relocations": 273,
-    "relocations_sha256": "381e548bc3bf0a284a30b9455df4bc4e9c90ec35093d4d310070f2cb401b8bb3",
+    "relocations_sha256": "439a69bd5820a87ea16b520a1996fdc045cf35044c26dec16613b641daf554d4",
     "previously_proved_equivalent_callee_entries": {
       "?ChangePhase@CEvent@@QAEHI@Z": {
         "rva": "0x19280",
         "certificate": "evidence/equivalence/sb1-eggbert-es/ChangePhase.json",
-        "payload_sha256": "051558cb874e877f08c74259c6fc36a03cc6d5839d4e62269cc278a961e88909"
+        "payload_sha256": "a04c6162678e6afccb184fac9e66dac5a27eb8cd2fe1d2a59bff0b3a8873aa3a"
       }
     }
   }

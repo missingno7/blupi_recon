@@ -2,7 +2,7 @@
 // port_forced.h): their file I/O on a port stream type instead of the C
 // runtime's FILE.
 //
-// The historical code uses fopen, fread, fwrite and fclose, and in
+// The historical code uses fopen, fread, fwrite, fclose and remove, and in
 // CEvent::CopyMission tests the stream's error bit directly
 // (`file->_flag & _IOERR`): what the VC5 C runtime's ferror macro expanded
 // to. That compiles only against a Microsoft C runtime, whose FILE has these
@@ -37,6 +37,7 @@ extern "C" {
 #endif
 struct BlupiFile* blupi_hist_fopen(const char* path, const char* mode);
 int    blupi_hist_fclose(struct BlupiFile* stream);
+int    blupi_hist_remove(const char* path);
 size_t blupi_hist_fread(void* buffer, size_t size, size_t count, struct BlupiFile* stream);
 size_t blupi_hist_fwrite(const void* buffer, size_t size, size_t count, struct BlupiFile* stream);
 #ifdef __cplusplus
@@ -48,6 +49,7 @@ size_t blupi_hist_fwrite(const void* buffer, size_t size, size_t count, struct B
 #define FILE    BlupiFile
 #define fopen   blupi_hist_fopen
 #define fclose  blupi_hist_fclose
+#define remove  blupi_hist_remove
 #define fread   blupi_hist_fread
 #define fwrite  blupi_hist_fwrite
 #endif

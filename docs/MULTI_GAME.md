@@ -39,22 +39,20 @@ Two goals, kept apart:
 
 ## Current state
 
-### June 1998 demo (tenth SB1 target)
+### Additional SB1 editions
 
-[EVIDENCE] `sb1/blupi/demo` adds the earlier June 18, 1998 demo to the nine retail SB1 targets.
-It uses the same `src/`, build-wide `_DEMO=1`, VC5 RTM and its own audited inventory. It is a
-partial matching target, not another completed retail language: [SB1_DEMO.md](SB1_DEMO.md).
-The target's executable is `assets/downloads/openeggbert/Speedy_Blupi_Demo/exe/Blupi.exe` (hash-pinned), never executed.
+[EVIDENCE] The [June 1998 Blupi demo](SB1_DEMO.md) uses its own tree in
+`games/sb1-blupi-demo/` and the inventory in `oracle/sb1-blupi-demo-tree/`.
+The [Eggbert Demo](EGGBERT_DEMO.md) and [Valueware](EGGBERT_VALUE.md) use edition overlays.
+Both retain their SP3 compiler, their own inventories and the proof of the WindowProc entry from DoInit.
+The June demo executable is `assets/downloads/openeggbert/Speedy_Blupi_Demo/exe/Blupi.exe` (hash-pinned), never executed.
 The independent ICF/import constraints and remaining source-population assumptions are recorded
 in [SB1_CLOSURE.md](research/SB1_CLOSURE.md).
 
 ### Matching
 
-[SNAPSHOT 2026-10-22, superseded] Fresh figures (2026-10-25) are in [STATUS.md](STATUS.md):
+[EVIDENCE] Retail coverage on 2026-12-13. See [STATUS.md](STATUS.md) for whole-image results.
 
-- Eggbert 1: 123,088 / 141,328.
-- Eggbert 2: 136,448.
-- Blupi 2: 122,240.
 - Primary: 407 STRICT + 6 FOLDED accepted records. The "411" below is the verifier's emitted-record
   sum, which counts repeated bodies.
 - The primary's ChangePhase and TreatEventBase have standalone certificates; no target EQUIVALENT
@@ -65,11 +63,11 @@ in [SB1_CLOSURE.md](research/SB1_CLOSURE.md).
 | `sb1/blupi/us` | 127,456 / 141,488 | primary; 411 STRICT, 6 FOLDED; ChangePhase and TreatEventBase EQUIVALENT; relinked image `557ca92e…` |
 | `sb1/blupi/de` | 127,456 / 141,488 | `LANGUAGE_DE` (help-screen layout) |
 | `sb1/blupi/fr` | 127,456 / 141,488 | strings only |
-| `sb1/eggbert/en`, `fr` | 123,120 / 141,328 | `_EGAMES`; WindowProc and DoInit excluded ([EGGBERT.md](EGGBERT.md)) |
-| `sb1/eggbert/de`, `es`, `it`, `pt` | 123,120 / 141,328 | also `LANGUAGE_DE` (de), `LANGUAGE_ACCENTS`, `LANGUAGE_ES` (es), `LANGUAGE_PT` (pt) |
-| `sb2/eggbert/en` | 136,080 / 172,992 | accepted: 447 STRICT, 12 FOLDED, 6 EQUIVALENT (36,656 B); own tree `games/sb2/src/` ([SB2.md](SB2.md)) |
-| `sb2/blupi/en` | 121,712 / 173,072 | accepted: 449 STRICT, 5 FOLDED, 11 EQUIVALENT (51,312 B); same tree, `_EGAMES=0`, VC5 RTM + LINK 5.00; comparator total 121,728 ([SB2.md](SB2.md)) |
-| `sb2/blupi/de`, `fr` | 121,712 / 173,072 | as `sb2/blupi/en`: `.text` and `.data` identical to English, the language is in `.rsrc` only ([SB2.md](SB2.md)) |
+| `sb1/eggbert/en`, `fr` | 127,296 / 141,328 | `_EGAMES`, RTM application and event units ([EGGBERT.md](EGGBERT.md)) |
+| `sb1/eggbert/de`, `es`, `it`, `pt` | 127,296 / 141,328 | also `LANGUAGE_DE` (de), `LANGUAGE_ACCENTS`, `LANGUAGE_ES` (es), `LANGUAGE_PT` (pt) |
+| `sb2/eggbert/en` | 136,656 / 172,992 | 451 STRICT, 12 FOLDED, 4 EQUIVALENT (36,304 B). Own tree `games/sb2/src/` ([SB2.md](SB2.md)) |
+| `sb2/blupi/en` | 122,240 / 173,072 | 452 STRICT, 5 FOLDED, 9 EQUIVALENT (50,800 B). Blupi overlay, `_EGAMES=0`, VC5 RTM + LINK 5.00 ([SB2.md](SB2.md)) |
+| `sb2/blupi/de`, `fr` | 122,240 / 173,072 | Same as `sb2/blupi/en`. Only `.rsrc` differs ([SB2.md](SB2.md)) |
 
 SB2 accepted totals use the effective target manifest. Blupi-only proofs live in targets.json's
 `accepted_functions`, already in that target's RVAs; `accepted_overrides` may explicitly clear an
@@ -80,9 +78,9 @@ registry existed. `--target <id>` verifies another one on the same `src/`; targe
 oracle (`oracle/sb1-eggbert-en/`, from `tools/derive_target.py`) go through
 `tools/cmpfunc_target.py`, because `tools/cmpfunc.py` is pinned by the equivalence certificates.
 
-[OPEN] For Eggbert: `WindowProc`'s three padding bytes (and `DoInit`, which depends on it),
-`ChangePhase` (the primary target's residue), and a whole-image relink (`tools/relink.py` knows only
-the 1.0 layout).
+[EVIDENCE] Retail Eggbert 1 uses the target's `source_compilers` mapping to select VC5 RTM for
+`src/blupi.cpp` and `src/event.cpp`. All defines remain build-wide. Both `WindowProc` and `DoInit` are STRICT.
+[OPEN] `ChangePhase`, `TreatEventBase` and whole-image identity remain unresolved.
 
 ### Port
 

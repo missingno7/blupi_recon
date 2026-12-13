@@ -3,6 +3,7 @@
     .pyenv\python.exe tools/test_targets.py
 """
 from contextlib import redirect_stdout
+import csv
 from dataclasses import replace
 import io
 import json
@@ -117,6 +118,19 @@ class DataAddendTests(unittest.TestCase):
 
 
 class TargetAcceptanceTests(unittest.TestCase):
+    def test_sb1_draw_map_counts_live_symbol_once(self):
+        for name in targets.names():
+            if not name.startswith('sb1/'):
+                continue
+            with self.subTest(target=name):
+                manifest = targets.load(name).manifest()
+                live, dead = '?DrawMap@CEvent@@QAEXXZ', '?NetDraw@CEvent@@IAEXXZ'
+                entries = [r for r in manifest['accepted_functions'] if r['symbol'] in (live, dead)]
+                self.assertEqual([(r['symbol'], r['size']) for r in entries], [(live, 48)])
+                excluded = {r['symbol'] for r in manifest['promotion_exclusions']}
+                self.assertIn(dead, excluded)
+                self.assertNotIn(live, excluded)
+
     def setUp(self):
         self.blupi = targets.load('sb2/blupi/en')
         self.eggbert = targets.load('sb2/eggbert/en')
@@ -243,7 +257,7 @@ class TargetEquivalenceTests(unittest.TestCase):
                 # The Speedy Eggbert Demo also certifies GetBlupiInfo (docs/EGGBERT_DEMO.md); the June 1998
                 # demo has four certificates of the variant checker (docs/SB1_DEMO.md).
                 expected = (0 if target.primary else 4 if name in ('sb1/eggbert/demo', 'sb1/blupi/demo')
-                            else 3 if '/eggbert/' in name else 2)
+                            else 3 if name == 'sb1/eggbert/value' else 2)
             else:
                 expected = 4 if name == 'sb2/eggbert/en' else 9
             self.assertEqual(len(entries), expected)
@@ -410,7 +424,126 @@ class TargetEquivalenceTests(unittest.TestCase):
             equiv.constant_states(equiv.decode(bytes.fromhex('e2fe c3')))
 
 
+class EggbertEntryTests(unittest.TestCase):
+    def test_inventory_and_comparison_orders(self):
+        import relink
+        target = targets.load('sb1/eggbert/en')
+        manifest = target.manifest()
+        units = manifest['translation_units']
+        physical = [u['source'] for u in relink.oracle_order(units, target)]
+        self.assertEqual(physical, manifest['standalone_link']['object_order'])
+        i = physical.index('src/jauge.cpp')
+        self.assertEqual(physical[i+1], 'src/menu.cpp')
+        baseline = [u['source'] for u in relink.oracle_order(units, target, menu_first=True)]
+        self.assertEqual(baseline, physical[:i] + ['src/menu.cpp', 'src/jauge.cpp'] + physical[i+2:])
+
+    def test_inventory_matches_retail_code_slots(self):
+        target = targets.load('sb1/eggbert/en')
+        with (target.oracle_dir / 'functions.csv').open(encoding='utf-8-sig', newline='') as stream:
+            rows = [r for r in csv.DictReader(stream) if int(r['rva'], 16) < target.game_text_end]
+        with (target.oracle_dir / 'tu_map.csv').open(encoding='utf-8-sig', newline='') as stream:
+            owners = {int(r['rva'], 16): r for r in csv.DictReader(stream)}
+        slots = {int(str(r['rva']), 0): r for r in target.manifest()['accepted_functions']
+                 if r.get('status') != 'folded'}
+        for r in equiv.declarations(target, target.manifest()):
+            slots[int(r['rva'], 16)] = r
+        starts = [int(r['rva'], 16) for r in rows]
+        self.assertEqual(starts, sorted(set(starts)))
+        self.assertEqual(set(starts), set(slots) | {0x237f0, 0x237f6, 0x237fc, 0x23802})
+        for start, r, following in zip(starts, rows, starts[1:] + [target.game_text_end]):
+            self.assertEqual(int(r['end'], 16), start + int(r['size']))
+            self.assertLessEqual(int(r['end'], 16), following)
+            if start in slots:
+                self.assertEqual(owners[start]['tu'], Path(slots[start]['tu']).name)
+                self.assertEqual(owners[start]['size'], r['size'])
+                self.assertEqual(start + slots[start]['size'], following)
+        sizes = {start: int(r['size']) for start, r in zip(starts, rows)}
+        self.assertEqual([sizes[x] for x in (0x1030, 0x19270, 0x19280)], [656, 6, 6925])
+
+    def test_eggbert_terminal_return_and_padding(self):
+        import derive_target
+        def measure(raw):
+            pe = SimpleNamespace(get_data=lambda start, size: raw)
+            return derive_target.eggbert_body_size(pe, 0x1000, 0x1000 + len(raw))
+        self.assertEqual(measure(bytes.fromhex('c20400 909090')), 3)
+        with self.assertRaisesRegex(ValueError, 'incomplete'):
+            measure(bytes.fromhex('c3 81c45c'))
+        with self.assertRaisesRegex(ValueError, 'terminal return'):
+            measure(bytes.fromhex('c3 33c0 90'))
+
+    def test_eggbert_compilers_are_shared_by_build_and_verify(self):
+        for name in targets.names():
+            spec, target = targets.build_spec(name), targets.load(name)
+            for m in (spec.manifest(), target.manifest()):
+                changes = {u['source']: u['compiler_tree'] for u in m['translation_units']
+                           if 'compiler_tree' in u}
+                if targets.retail_eggbert(name):
+                    self.assertEqual(changes, {'src/blupi.cpp': 'rtm', 'src/event.cpp': 'rtm'})
+                    self.assertEqual(m['toolchain']['tree'], 'sp3')
+                else:
+                    self.assertFalse(changes)
+        with self.assertRaisesRegex(ValueError, 'unknown source'):
+            replace(target, source_compilers={'not-a-tu.cpp': 'rtm'}).manifest()
+
+    def test_eggbert_event_proofs_only_cover_shared_residues(self):
+        for language in ('en', 'de', 'es', 'fr', 'it', 'pt'):
+            t = targets.load('sb1/eggbert/' + language)
+            entries = equiv.declarations(t, t.manifest())
+            self.assertEqual({e['name']: e['regions'] for e in entries}, {
+                'ChangePhase': [['0xc5', '0x110'], ['0x5f0', '0x5fc']],
+                'TreatEventBase': [['0x41a', '0x42f'], ['0x6f3', '0x700']],
+            })
+            self.assertFalse(any(e.get('padding') for e in entries))
+
+    def test_inventory_and_acceptance(self):
+        for language in ('en', 'de', 'es', 'fr', 'it', 'pt'):
+            t = targets.load('sb1/eggbert/' + language)
+            self.assertIn(0x15f0, cmpfunc.oracle_function_starts(t.oracle_dir / 'functions.csv'))
+            accepted = {a['symbol']: a for a in t.manifest()['accepted_functions']}
+            for name, rva, size in (('?WindowProc@@YGJPAXIIJ@Z', 0x15f0, 1360),
+                                    ('?DoInit@@YAHPAXPADH@Z', 0x1ed0, 2816),
+                                    ('??0CJauge@@QAE@XZ', 0x1ed40, 32)):
+                a = accepted[name]
+                self.assertEqual((int(str(a['rva']), 0), a['size']), (rva, size))
+                self.assertEqual(a.get('status', 'strict'), 'strict')
+
+    def test_callback_identity_requires_both_tables_and_the_aligned_gap(self):
+        import derive_target
+        import pefile
+        primary = targets.load('sb1/blupi/us')
+        eggbert = targets.load('sb1/eggbert/en')
+        if not primary.exe.is_file() or not eggbert.exe.is_file():
+            self.skipTest('originals unavailable')
+        with pefile.PE(str(primary.exe)) as src, pefile.PE(str(eggbert.exe)) as dst:
+            mapped = {0x15f0: 0x15d0, 0x1b60: 0x1b40}
+            locate = derive_target.eggbert_window_proc
+            self.assertEqual(locate(src, dst, mapped), 0x15f0)
+            with self.assertRaisesRegex(ValueError, 'aligned gap'):
+                locate(src, dst, {**mapped, 0x1b60: 0x1b50})
+            # Simulate incomplete evidence from the table reader.
+            raw = dst.get_data(0x15f0, 1360)
+            for limit, error in ((0x430, 'case target'), (0x440, 'case target'), (0x454, 'index table')):
+                with patch.object(dst, 'get_data', return_value=raw[:limit]):
+                    with self.assertRaisesRegex(ValueError, error):
+                        locate(src, dst, mapped)
+
+
 class SourceOverlayTests(unittest.TestCase):
+    def test_sound_sdk_follows_the_edition_file(self):
+        sound = 'games/sb2/src/sound.cpp'
+        for name in ('sb2/eggbert/en', 'sb2/blupi/en', 'sb2/blupi/de', 'sb2/blupi/fr'):
+            for spec in (targets.load(name), targets.build_spec(name)):
+                with self.subTest(target=name, spec=type(spec).__name__):
+                    m = spec.manifest()
+                    extra = [u['source'] for u in m['translation_units']
+                             if source_tree.source_sdk(m, u['source'])]
+                    egg = name == 'sb2/eggbert/en'
+                    self.assertEqual(extra, [sound] if egg else [])
+                    dirs = source_tree.include_dirs(m, sound)
+                    self.assertEqual(Path(dirs[0]).parent.name, 'dx7sdk' if egg else 'dx5sdk')
+                    source = source_tree.resolve(m, sound).read_bytes().splitlines()
+                    self.assertIn(b'TRY_DS(', source[63 if egg else 62])
+
     def test_overlay_is_target_local_and_keeps_logical_tus(self):
         egg = targets.load('sb2/eggbert/en').manifest()
         base = source_tree.base_root(egg)
@@ -446,6 +579,15 @@ class SourceOverlayTests(unittest.TestCase):
 
 
 class SB1EquivalenceTests(unittest.TestCase):
+    def test_guard_diagnostic_requires_direct_call(self):
+        import check_sb1_guard as audit
+        image = SimpleNamespace(get_data=lambda rva, size: bytes.fromhex("e8 fbfeffff"))
+        self.assertEqual(audit.call_target(image, 0x2000), 0x1f00)
+        for raw in ("e9 fbfeffff", "e8 fbfeff"):
+            image = SimpleNamespace(get_data=lambda rva, size: bytes.fromhex(raw))
+            with self.assertRaisesRegex(ValueError, "direct call"):
+                audit.call_target(image, 0x2000)
+
     @staticmethod
     def switch_function():
         # Every input either takes JA to RET or uses one of two checked slots.
@@ -539,7 +681,7 @@ class SB1EquivalenceTests(unittest.TestCase):
             entries = equiv.declarations(t,t.manifest())
             self.assertFalse(any(e['name']=='DoInit' for e in entries))
             self.assertEqual(len(entries),0 if t.primary else 4 if name in ('sb1/eggbert/demo', 'sb1/blupi/demo')
-                             else 3 if '/eggbert/' in name else 2)
+                             else 3 if name == 'sb1/eggbert/value' else 2)
             for entry in entries:
                 # GetBlupiInfo in the Speedy Eggbert Demo and all June 1998 demo certificates are general
                 # region proofs, not SB1-specific ones.

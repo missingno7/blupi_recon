@@ -24,6 +24,20 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "targets.json"
 
 
+def retail_eggbert(name: str) -> bool:
+    """The six 1.1 retail builds share one inventory. Demo and Valueware have their own."""
+    return name in {f"sb1/eggbert/{lang}" for lang in ("en", "de", "es", "fr", "it", "pt")}
+
+
+def apply_compilers(manifest, overrides):
+    """Select a historical compiler for a complete logical translation unit."""
+    units = {u["source"]: u for u in manifest["translation_units"]}
+    for source, tree in overrides.items():
+        if source not in units:
+            raise ValueError(f"unknown source for compiler override: {source}")
+        units[source]["compiler_tree"] = tree
+
+
 @dataclass
 class Target:
     name: str
@@ -38,6 +52,7 @@ class Target:
     oracle_dir: Path | None = None        # own inventory (tools/derive_target.py); None: oracle/
     address_map: dict[str, Any] | None = None
     toolchain_tree: str | None = None     # compiler release, if not the manifest's
+    source_compilers: dict[str, str] = field(default_factory=dict)
     build_path: str | None = None         # the historical __FILE__ path of the TU that has one, if not the manifest's
     source_overlays: list[str] = field(default_factory=list)  # whole-file edition revisions, last wins
 
@@ -80,6 +95,7 @@ class Target:
     def manifest(self) -> dict[str, Any]:
         """The manifest with this target's defines, address map and overrides applied."""
         manifest = json.loads(self.manifest_path.read_text(encoding="utf-8"))
+        apply_compilers(manifest, self.source_compilers)
         if self.source_overlays:
             manifest["source_overlays"] = list(manifest.get("source_overlays", [])) + self.source_overlays
         if self.primary:
@@ -178,6 +194,7 @@ def load(name: str | None = None) -> Target:
                   accepted_functions=list(spec.get("accepted_functions", [])),
                   status=spec.get("status", "active"), oracle_dir=oracle_dir, address_map=address_map,
                   toolchain_tree=spec.get("toolchain_tree"), build_path=spec.get("build_path"),
+                  source_compilers=dict(spec.get("source_compilers", {})),
                   source_overlays=list(spec.get("source_overlays", [])))
 
 
@@ -193,6 +210,7 @@ class BuildSpec:
     image_name: str
     defines: list[str]
     toolchain_tree: str | None
+    source_compilers: dict[str, str]
     link_tree: str | None
     build_path: str | None
     source_overlays: list[str]
@@ -216,6 +234,7 @@ class BuildSpec:
         Verification data (accepted functions, mappings, certificates) is dropped, never interpreted."""
         full = json.loads(self.manifest_path.read_text(encoding="utf-8"))
         manifest = copy.deepcopy({key: full[key] for key in BUILD_SECTIONS if key in full})
+        apply_compilers(manifest, self.source_compilers)
         manifest["source_overlays"] = list(manifest.get("source_overlays", [])) + self.source_overlays
         manifest["toolchain"]["defines"] = list(manifest["toolchain"].get("defines", [])) + self.defines
         if self.toolchain_tree:
@@ -239,6 +258,7 @@ def build_spec(name: str | None = None) -> BuildSpec:
     image_name = "BLUPI.EXE" if status == "primary" else Path(spec["exe"]).name
     return BuildSpec(name=name, status=status, manifest_path=ROOT / spec["manifest"], image_name=image_name,
                      defines=list(spec.get("defines", [])), toolchain_tree=spec.get("toolchain_tree"),
+                     source_compilers=dict(spec.get("source_compilers", {})),
                      link_tree=spec.get("link_tree"), build_path=spec.get("build_path"),
                      source_overlays=list(spec.get("source_overlays", [])),
                      resource_script=spec.get("resource_script"), resource_note=spec.get("resource_note"),

@@ -15,7 +15,7 @@ import sys
 
 import pefile
 
-from build import (build_resources, digest, image_info, imports, link_environment, link_options,  # noqa: F401
+from build import (build_resources, cvtres_arguments, digest, image_info, imports, link_environment, link_options,  # noqa: F401
                    recorded_order, resource_script, target_libraries, toolchain_roots)
 import targets
 
@@ -107,7 +107,7 @@ def read_map(path):
     return result
 
 
-def oracle_order(units, target):
+def oracle_order(units, target, *, menu_first=False):
     first = {}
     inventory = ((target.oracle_dir / "tu_map.csv") if target.oracle_dir else ROOT / "oracle/tu_map.csv")
     with inventory.open(newline="", encoding="utf-8-sig") as stream:
@@ -118,7 +118,15 @@ def oracle_order(units, target):
     # The data-only TU has no text anchor; place it by that data evidence.
     if "pixmap.cpp" in first:
         first["dectables.cpp"] = first["pixmap.cpp"] - 1
-    return sorted(units, key=lambda u: first.get(Path(u["source"]).name, 1 << 32))
+    ordered = sorted(units, key=lambda u: first.get(Path(u["source"]).name, 1 << 32))
+    if menu_first:
+        # Preserve the Eggbert comparison baseline independently of the
+        # corrected destructor owner. See docs/EGGBERT.md for the ICF tradeoff.
+        menu = next(u for u in ordered if Path(u["source"]).name == "menu.cpp")
+        jauge = next(u for u in ordered if Path(u["source"]).name == "jauge.cpp")
+        ordered.remove(menu)
+        ordered.insert(ordered.index(jauge), menu)
+    return ordered
 
 
 
@@ -220,7 +228,9 @@ def main(argv=None):
                         help="run pinned SP3/RTM LINK with its VC5 CRT and oracle UTC clock via histlink.py")
     parser.add_argument("--historical-cvtres-only", action="store_true",
                         help="run RTM CVTRES under histlink's oracle clock, then LINK on the normal host")
-    parser.add_argument("--order", choices=("oracle", "manifest", "recorded", "eggbert-jauge-before-menu"))
+    parser.add_argument("--order", choices=("oracle", "manifest", "recorded", "eggbert-jauge-before-menu",
+                                            "eggbert-menu-before-jauge"),
+                        help="default: eggbert-menu-before-jauge for retail Eggbert 1, oracle elsewhere")
     parser.add_argument("--opt", choices=("ref,icf", "ref,noicf", "noref,icf", "noref,noicf"), default="ref,icf")
     parser.add_argument("--library", action="append", default=[], type=Path, help="additional genuine library")
     parser.add_argument("--library-order", choices=("target", "crt-first"), default="target",
@@ -244,7 +254,8 @@ def main(argv=None):
     tree, vc_root, shared_bin = toolchain_roots(manifest["toolchain"]["tree"])
     default_linker = spec.link_tree or ("rtm" if manifest["toolchain"]["tree"].lower() == "rtm" else "sp3")
     args.linker = args.linker or default_linker
-    args.order = args.order or 'oracle'
+    eggbert1 = targets.retail_eggbert(target.name)
+    args.order = args.order or ('eggbert-menu-before-jauge' if eggbert1 else 'oracle')
     if args.historical_cvtres_only and args.historical_host:
         parser.error('--historical-cvtres-only cannot be combined with --historical-host')
     if args.historical_cvtres_only and args.linker not in (None, "rtm"):
@@ -270,9 +281,9 @@ def main(argv=None):
         objects[source] = obj
         if not args.link_only and not args.objects_dir:
             command = [sys.executable, str(ROOT / "tools/msvc.py"), str(source_tree.compile_source(manifest, effective_root, source)),
-                       "--out", str(obj), "--tree", manifest["toolchain"]["tree"],
+                       "--out", str(obj), "--tree", unit.get("compiler_tree", manifest["toolchain"]["tree"]),
                        "--cwd", str(ROOT), "--log-dir", str(out / "logs")]
-            for include in [str(effective_root)] + manifest["toolchain"].get("include_dirs", []):
+            for include in [str(effective_root)] + source_tree.include_dirs(manifest, source):
                 command += ["--include", include]
             for define in manifest["toolchain"].get("defines", []) + unit.get("defines", []):
                 command += ["--define", define]
@@ -343,11 +354,13 @@ def main(argv=None):
         print("DIAGNOSTIC LINK: accepted-function gate FAILED; the image is for layout measurement only", flush=True)
     if args.order == 'recorded' and not settings.get('object_order'):
         parser.error('--order recorded requires standalone_link.object_order in the selected manifest')
-    if args.order == 'eggbert-jauge-before-menu' and not target.name.startswith('sb1/eggbert/'):
-        parser.error('--order eggbert-jauge-before-menu requires an SB1 Eggbert target')
-    if args.order in ('oracle', 'eggbert-jauge-before-menu'):
-        ordered = oracle_order(units, target)
-        if args.order == 'eggbert-jauge-before-menu':
+    if args.order.startswith('eggbert-') and not target.name.startswith('sb1/eggbert/'):
+        parser.error(f'--order {args.order} requires an SB1 Eggbert target')
+    if args.order == 'oracle' or args.order.startswith('eggbert-'):
+        ordered = oracle_order(units, target, menu_first=args.order == 'eggbert-menu-before-jauge')
+        # The retail inventory already orders these units this way. Preserve
+        # the explicit experiment for Demo and Valueware's separate inventories.
+        if args.order == 'eggbert-jauge-before-menu' and not eggbert1:
             jauge = next(u for u in ordered if Path(u['source']).name == 'jauge.cpp')
             menu = next(u for u in ordered if Path(u['source']).name == 'menu.cpp')
             ordered.remove(jauge)
@@ -404,7 +417,7 @@ def main(argv=None):
         resource_obj = res_path.with_suffix(".obj")
         if resource_obj.exists():
             resource_obj.unlink()
-        cvtres_args = ["/NOLOGO", "/MACHINE:IX86", f"/OUT:{resource_obj}", str(res_path)]
+        cvtres_args = cvtres_arguments(res_path, resource_obj)
         cvtres_command = [sys.executable, str(ROOT / "tools/histlink.py"), "--tool", "rtm-cvtres",
                           "--timestamp", hex(resource_timestamp), "--report", str(resource_host_report),
                           "--", *cvtres_args]
@@ -442,7 +455,7 @@ def main(argv=None):
     duplicates = sorted(set(re.findall(r"error LNK2005: (.*?)(?: already defined)", transcript)))
     unresolved = sorted(set(re.findall(r"unresolved external symbol (.*)", transcript)))
     record = dict(target=target.name, target_oracle=str(oracle_path), oracle_sha256=target.sha256,
-                  linker_selection=args.linker,
+                  linker_selection=args.linker, source_compilers=spec.source_compilers,
                   historical_cvtres_only=args.historical_cvtres_only,
                   command=command, expanded_command=[str(linker)] + arguments,
                   compile_commands=compile_commands, order=[u["source"] for u in ordered],
@@ -493,6 +506,7 @@ def main(argv=None):
     result["target"] = target.name
     result["oracle_path"] = str(oracle_path)
     result["linker_selection"] = args.linker
+    result["order_selection"] = args.order
     result["oracle_sha256"] = target.sha256
     result["candidate_sha256"] = digest(image_path)
     result["rich_header"] = dict(oracle=rich_header(oracle_path), candidate=rich_header(image_path))

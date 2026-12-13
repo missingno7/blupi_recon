@@ -215,6 +215,15 @@
         "_EGAMES=1"
       ],
       "game_text_end": "0x23810",
+      "accepted_functions": [
+        {
+          "symbol": "??0CJauge@@QAE@XZ",
+          "rva": "0x1ed40",
+          "size": 32,
+          "tu": "src/jauge.cpp",
+          "note": "[EVIDENCE] Unique raw match called by STRICT CDecor::CDecor. Missing from the primary CSV and derived address map."
+        }
+      ],
       "accepted_overrides": {
         "?ReadConfig@@YAHPAD@Z": {
           "size": 656,
@@ -250,14 +259,6 @@
             "tu": "src/jauge.cpp"
           }
         },
-        "?WindowProc@@YGJPAXIIJ@Z": {
-          "exclude": true,
-          "note": "[OPEN] three alignment-padding bytes before its jump table differ (90 8b ff vs 8d 49 00)"
-        },
-        "?DoInit@@YAHPAXPADH@Z": {
-          "exclude": true,
-          "note": "its reference to WindowProc is verified only once WindowProc is STRICT"
-        },
         "?GetHide@CJauge@@QAEHXZ": {
           "status": "folded",
           "into": {
@@ -289,98 +290,6 @@
             [
               "0x5f0",
               "0x5fc"
-            ],
-            [
-              "0x10a2",
-              "0x10da"
-            ],
-            [
-              "0x10e1",
-              "0x10f5"
-            ],
-            [
-              "0x1104",
-              "0x111f"
-            ],
-            [
-              "0x1126",
-              "0x1131"
-            ],
-            [
-              "0x1199",
-              "0x11d1"
-            ],
-            [
-              "0x11d8",
-              "0x11ec"
-            ],
-            [
-              "0x11fb",
-              "0x1216"
-            ],
-            [
-              "0x121d",
-              "0x1228"
-            ],
-            [
-              "0x1261",
-              "0x1279"
-            ],
-            [
-              "0x1286",
-              "0x1299"
-            ],
-            [
-              "0x12aa",
-              "0x12e7"
-            ],
-            [
-              "0x12ec",
-              "0x12f9"
-            ],
-            [
-              "0x12fb",
-              "0x1320"
-            ],
-            [
-              "0x1325",
-              "0x133c"
-            ],
-            [
-              "0x1400",
-              "0x1412"
-            ],
-            [
-              "0x15a5",
-              "0x15dd"
-            ],
-            [
-              "0x15e4",
-              "0x15f8"
-            ],
-            [
-              "0x1608",
-              "0x1623"
-            ],
-            [
-              "0x162a",
-              "0x1635"
-            ],
-            [
-              "0x168c",
-              "0x16c7"
-            ],
-            [
-              "0x16ea",
-              "0x16fc"
-            ],
-            [
-              "0x1701",
-              "0x170d"
-            ],
-            [
-              "0x171c",
-              "0x1723"
             ]
           ]
         },
@@ -438,48 +347,13 @@
               "count": 17,
               "bytes": "0x1b34"
             }
-          ],
-          "padding": [
-            [
-              "0x1abd",
-              "0x1ac0"
-            ]
-          ]
-        },
-        {
-          "name": "WindowProc",
-          "symbol": "?WindowProc@@YGJPAXIIJ@Z",
-          "tu": "src/blupi.cpp",
-          "rva": "0x15f0",
-          "size": 1360,
-          "certificate": "evidence/equivalence/sb1-eggbert-en/WindowProc.json",
-          "proof_method": "sb1-local",
-          "returns_value": true,
-          "code_end": "0x42d",
-          "regions": [],
-          "padding": [
-            [
-              "0x42d",
-              "0x430"
-            ]
-          ],
-          "switches": [
-            {
-              "jump": "0x219",
-              "compare": "0x210",
-              "table": "0x430",
-              "count": 4
-            },
-            {
-              "jump": "0x2f6",
-              "compare": "0x2e3",
-              "table": "0x440",
-              "count": 5,
-              "bytes": "0x454"
-            }
           ]
         }
       ],
+      "source_compilers": {
+        "src/blupi.cpp": "rtm",
+        "src/event.cpp": "rtm"
+      },
       "build_time": {
         "pe": "0x37724b1f",
         "resources": "0x37724b1e"
@@ -499,6 +373,15 @@
         "LANGUAGE_ACCENTS=1"
       ],
       "game_text_end": "0x23810",
+      "accepted_functions": [
+        {
+          "symbol": "??0CJauge@@QAE@XZ",
+          "rva": "0x1ed40",
+          "size": 32,
+          "tu": "src/jauge.cpp",
+          "note": "[EVIDENCE] Unique raw match called by STRICT CDecor::CDecor. Missing from the primary CSV and derived address map."
+        }
+      ],
       "accepted_overrides": {
         "?ReadConfig@@YAHPAD@Z": {
           "size": 656,
@@ -534,14 +417,6 @@
             "tu": "src/jauge.cpp"
           }
         },
-        "?WindowProc@@YGJPAXIIJ@Z": {
-          "exclude": true,
-          "note": "[OPEN] three alignment-padding bytes before its jump table differ (90 8b ff vs 8d 49 00)"
-        },
-        "?DoInit@@YAHPAXPADH@Z": {
-          "exclude": true,
-          "note": "its reference to WindowProc is verified only once WindowProc is STRICT"
-        },
         "?GetHide@CJauge@@QAEHXZ": {
           "status": "folded",
           "into": {
@@ -573,98 +448,6 @@
             [
               "0x5f0",
               "0x5fc"
-            ],
-            [
-              "0x10a2",
-              "0x10da"
-            ],
-            [
-              "0x10e1",
-              "0x10f5"
-            ],
-            [
-              "0x1104",
-              "0x111f"
-            ],
-            [
-              "0x1126",
-              "0x1131"
-            ],
-            [
-              "0x1199",
-              "0x11d1"
-            ],
-            [
-              "0x11d8",
-              "0x11ec"
-            ],
-            [
-              "0x11fb",
-              "0x1216"
-            ],
-            [
-              "0x121d",
-              "0x1228"
-            ],
-            [
-              "0x1261",
-              "0x1279"
-            ],
-            [
-              "0x1286",
-              "0x1299"
-            ],
-            [
-              "0x12aa",
-              "0x12e7"
-            ],
-            [
-              "0x12ec",
-              "0x12f9"
-            ],
-            [
-              "0x12fb",
-              "0x1320"
-            ],
-            [
-              "0x1325",
-              "0x133c"
-            ],
-            [
-              "0x1400",
-              "0x1412"
-            ],
-            [
-              "0x15a5",
-              "0x15dd"
-            ],
-            [
-              "0x15e4",
-              "0x15f8"
-            ],
-            [
-              "0x1608",
-              "0x1623"
-            ],
-            [
-              "0x162a",
-              "0x1635"
-            ],
-            [
-              "0x168c",
-              "0x16c7"
-            ],
-            [
-              "0x16ea",
-              "0x16fc"
-            ],
-            [
-              "0x1701",
-              "0x170d"
-            ],
-            [
-              "0x171c",
-              "0x1723"
             ]
           ]
         },
@@ -722,48 +505,13 @@
               "count": 17,
               "bytes": "0x1b34"
             }
-          ],
-          "padding": [
-            [
-              "0x1abd",
-              "0x1ac0"
-            ]
-          ]
-        },
-        {
-          "name": "WindowProc",
-          "symbol": "?WindowProc@@YGJPAXIIJ@Z",
-          "tu": "src/blupi.cpp",
-          "rva": "0x15f0",
-          "size": 1360,
-          "certificate": "evidence/equivalence/sb1-eggbert-de/WindowProc.json",
-          "proof_method": "sb1-local",
-          "returns_value": true,
-          "code_end": "0x42d",
-          "regions": [],
-          "padding": [
-            [
-              "0x42d",
-              "0x430"
-            ]
-          ],
-          "switches": [
-            {
-              "jump": "0x219",
-              "compare": "0x210",
-              "table": "0x430",
-              "count": 4
-            },
-            {
-              "jump": "0x2f6",
-              "compare": "0x2e3",
-              "table": "0x440",
-              "count": 5,
-              "bytes": "0x454"
-            }
           ]
         }
       ],
+      "source_compilers": {
+        "src/blupi.cpp": "rtm",
+        "src/event.cpp": "rtm"
+      },
       "build_time": {
         "pe": "0x37b432e4",
         "resources": "0x37b432e4"
@@ -783,6 +531,15 @@
         "LANGUAGE_ES=1"
       ],
       "game_text_end": "0x23810",
+      "accepted_functions": [
+        {
+          "symbol": "??0CJauge@@QAE@XZ",
+          "rva": "0x1ed40",
+          "size": 32,
+          "tu": "src/jauge.cpp",
+          "note": "[EVIDENCE] Unique raw match called by STRICT CDecor::CDecor. Missing from the primary CSV and derived address map."
+        }
+      ],
       "accepted_overrides": {
         "?ReadConfig@@YAHPAD@Z": {
           "size": 656,
@@ -818,14 +575,6 @@
             "tu": "src/jauge.cpp"
           }
         },
-        "?WindowProc@@YGJPAXIIJ@Z": {
-          "exclude": true,
-          "note": "[OPEN] three alignment-padding bytes before its jump table differ (90 8b ff vs 8d 49 00)"
-        },
-        "?DoInit@@YAHPAXPADH@Z": {
-          "exclude": true,
-          "note": "its reference to WindowProc is verified only once WindowProc is STRICT"
-        },
         "?GetHide@CJauge@@QAEHXZ": {
           "status": "folded",
           "into": {
@@ -857,98 +606,6 @@
             [
               "0x5f0",
               "0x5fc"
-            ],
-            [
-              "0x10a2",
-              "0x10da"
-            ],
-            [
-              "0x10e1",
-              "0x10f5"
-            ],
-            [
-              "0x1104",
-              "0x111f"
-            ],
-            [
-              "0x1126",
-              "0x1131"
-            ],
-            [
-              "0x1199",
-              "0x11d1"
-            ],
-            [
-              "0x11d8",
-              "0x11ec"
-            ],
-            [
-              "0x11fb",
-              "0x1216"
-            ],
-            [
-              "0x121d",
-              "0x1228"
-            ],
-            [
-              "0x1261",
-              "0x1279"
-            ],
-            [
-              "0x1286",
-              "0x1299"
-            ],
-            [
-              "0x12aa",
-              "0x12e7"
-            ],
-            [
-              "0x12ec",
-              "0x12f9"
-            ],
-            [
-              "0x12fb",
-              "0x1320"
-            ],
-            [
-              "0x1325",
-              "0x133c"
-            ],
-            [
-              "0x1400",
-              "0x1412"
-            ],
-            [
-              "0x15a5",
-              "0x15dd"
-            ],
-            [
-              "0x15e4",
-              "0x15f8"
-            ],
-            [
-              "0x1608",
-              "0x1623"
-            ],
-            [
-              "0x162a",
-              "0x1635"
-            ],
-            [
-              "0x168c",
-              "0x16c7"
-            ],
-            [
-              "0x16ea",
-              "0x16fc"
-            ],
-            [
-              "0x1701",
-              "0x170d"
-            ],
-            [
-              "0x171c",
-              "0x1723"
             ]
           ]
         },
@@ -1006,48 +663,13 @@
               "count": 17,
               "bytes": "0x1b34"
             }
-          ],
-          "padding": [
-            [
-              "0x1abd",
-              "0x1ac0"
-            ]
-          ]
-        },
-        {
-          "name": "WindowProc",
-          "symbol": "?WindowProc@@YGJPAXIIJ@Z",
-          "tu": "src/blupi.cpp",
-          "rva": "0x15f0",
-          "size": 1360,
-          "certificate": "evidence/equivalence/sb1-eggbert-es/WindowProc.json",
-          "proof_method": "sb1-local",
-          "returns_value": true,
-          "code_end": "0x42d",
-          "regions": [],
-          "padding": [
-            [
-              "0x42d",
-              "0x430"
-            ]
-          ],
-          "switches": [
-            {
-              "jump": "0x219",
-              "compare": "0x210",
-              "table": "0x430",
-              "count": 4
-            },
-            {
-              "jump": "0x2f6",
-              "compare": "0x2e3",
-              "table": "0x440",
-              "count": 5,
-              "bytes": "0x454"
-            }
           ]
         }
       ],
+      "source_compilers": {
+        "src/blupi.cpp": "rtm",
+        "src/event.cpp": "rtm"
+      },
       "build_time": {
         "pe": "0x37ba8cae",
         "resources": "0x37ba8cae"
@@ -1065,6 +687,15 @@
         "_EGAMES=1"
       ],
       "game_text_end": "0x23810",
+      "accepted_functions": [
+        {
+          "symbol": "??0CJauge@@QAE@XZ",
+          "rva": "0x1ed40",
+          "size": 32,
+          "tu": "src/jauge.cpp",
+          "note": "[EVIDENCE] Unique raw match called by STRICT CDecor::CDecor. Missing from the primary CSV and derived address map."
+        }
+      ],
       "accepted_overrides": {
         "?ReadConfig@@YAHPAD@Z": {
           "size": 656,
@@ -1100,14 +731,6 @@
             "tu": "src/jauge.cpp"
           }
         },
-        "?WindowProc@@YGJPAXIIJ@Z": {
-          "exclude": true,
-          "note": "[OPEN] three alignment-padding bytes before its jump table differ (90 8b ff vs 8d 49 00)"
-        },
-        "?DoInit@@YAHPAXPADH@Z": {
-          "exclude": true,
-          "note": "its reference to WindowProc is verified only once WindowProc is STRICT"
-        },
         "?GetHide@CJauge@@QAEHXZ": {
           "status": "folded",
           "into": {
@@ -1139,98 +762,6 @@
             [
               "0x5f0",
               "0x5fc"
-            ],
-            [
-              "0x10a2",
-              "0x10da"
-            ],
-            [
-              "0x10e1",
-              "0x10f5"
-            ],
-            [
-              "0x1104",
-              "0x111f"
-            ],
-            [
-              "0x1126",
-              "0x1131"
-            ],
-            [
-              "0x1199",
-              "0x11d1"
-            ],
-            [
-              "0x11d8",
-              "0x11ec"
-            ],
-            [
-              "0x11fb",
-              "0x1216"
-            ],
-            [
-              "0x121d",
-              "0x1228"
-            ],
-            [
-              "0x1261",
-              "0x1279"
-            ],
-            [
-              "0x1286",
-              "0x1299"
-            ],
-            [
-              "0x12aa",
-              "0x12e7"
-            ],
-            [
-              "0x12ec",
-              "0x12f9"
-            ],
-            [
-              "0x12fb",
-              "0x1320"
-            ],
-            [
-              "0x1325",
-              "0x133c"
-            ],
-            [
-              "0x1400",
-              "0x1412"
-            ],
-            [
-              "0x15a5",
-              "0x15dd"
-            ],
-            [
-              "0x15e4",
-              "0x15f8"
-            ],
-            [
-              "0x1608",
-              "0x1623"
-            ],
-            [
-              "0x162a",
-              "0x1635"
-            ],
-            [
-              "0x168c",
-              "0x16c7"
-            ],
-            [
-              "0x16ea",
-              "0x16fc"
-            ],
-            [
-              "0x1701",
-              "0x170d"
-            ],
-            [
-              "0x171c",
-              "0x1723"
             ]
           ]
         },
@@ -1288,48 +819,13 @@
               "count": 17,
               "bytes": "0x1b34"
             }
-          ],
-          "padding": [
-            [
-              "0x1abd",
-              "0x1ac0"
-            ]
-          ]
-        },
-        {
-          "name": "WindowProc",
-          "symbol": "?WindowProc@@YGJPAXIIJ@Z",
-          "tu": "src/blupi.cpp",
-          "rva": "0x15f0",
-          "size": 1360,
-          "certificate": "evidence/equivalence/sb1-eggbert-fr/WindowProc.json",
-          "proof_method": "sb1-local",
-          "returns_value": true,
-          "code_end": "0x42d",
-          "regions": [],
-          "padding": [
-            [
-              "0x42d",
-              "0x430"
-            ]
-          ],
-          "switches": [
-            {
-              "jump": "0x219",
-              "compare": "0x210",
-              "table": "0x430",
-              "count": 4
-            },
-            {
-              "jump": "0x2f6",
-              "compare": "0x2e3",
-              "table": "0x440",
-              "count": 5,
-              "bytes": "0x454"
-            }
           ]
         }
       ],
+      "source_compilers": {
+        "src/blupi.cpp": "rtm",
+        "src/event.cpp": "rtm"
+      },
       "build_time": {
         "pe": "0x37724b99",
         "resources": "0x37724b99"
@@ -1348,6 +844,15 @@
         "LANGUAGE_ACCENTS=1"
       ],
       "game_text_end": "0x23810",
+      "accepted_functions": [
+        {
+          "symbol": "??0CJauge@@QAE@XZ",
+          "rva": "0x1ed40",
+          "size": 32,
+          "tu": "src/jauge.cpp",
+          "note": "[EVIDENCE] Unique raw match called by STRICT CDecor::CDecor. Missing from the primary CSV and derived address map."
+        }
+      ],
       "accepted_overrides": {
         "?ReadConfig@@YAHPAD@Z": {
           "size": 656,
@@ -1383,14 +888,6 @@
             "tu": "src/jauge.cpp"
           }
         },
-        "?WindowProc@@YGJPAXIIJ@Z": {
-          "exclude": true,
-          "note": "[OPEN] three alignment-padding bytes before its jump table differ (90 8b ff vs 8d 49 00)"
-        },
-        "?DoInit@@YAHPAXPADH@Z": {
-          "exclude": true,
-          "note": "its reference to WindowProc is verified only once WindowProc is STRICT"
-        },
         "?GetHide@CJauge@@QAEHXZ": {
           "status": "folded",
           "into": {
@@ -1422,98 +919,6 @@
             [
               "0x5f0",
               "0x5fc"
-            ],
-            [
-              "0x10a2",
-              "0x10da"
-            ],
-            [
-              "0x10e1",
-              "0x10f5"
-            ],
-            [
-              "0x1104",
-              "0x111f"
-            ],
-            [
-              "0x1126",
-              "0x1131"
-            ],
-            [
-              "0x1199",
-              "0x11d1"
-            ],
-            [
-              "0x11d8",
-              "0x11ec"
-            ],
-            [
-              "0x11fb",
-              "0x1216"
-            ],
-            [
-              "0x121d",
-              "0x1228"
-            ],
-            [
-              "0x1261",
-              "0x1279"
-            ],
-            [
-              "0x1286",
-              "0x1299"
-            ],
-            [
-              "0x12aa",
-              "0x12e7"
-            ],
-            [
-              "0x12ec",
-              "0x12f9"
-            ],
-            [
-              "0x12fb",
-              "0x1320"
-            ],
-            [
-              "0x1325",
-              "0x133c"
-            ],
-            [
-              "0x1400",
-              "0x1412"
-            ],
-            [
-              "0x15a5",
-              "0x15dd"
-            ],
-            [
-              "0x15e4",
-              "0x15f8"
-            ],
-            [
-              "0x1608",
-              "0x1623"
-            ],
-            [
-              "0x162a",
-              "0x1635"
-            ],
-            [
-              "0x168c",
-              "0x16c7"
-            ],
-            [
-              "0x16ea",
-              "0x16fc"
-            ],
-            [
-              "0x1701",
-              "0x170d"
-            ],
-            [
-              "0x171c",
-              "0x1723"
             ]
           ]
         },
@@ -1571,48 +976,13 @@
               "count": 17,
               "bytes": "0x1b34"
             }
-          ],
-          "padding": [
-            [
-              "0x1abd",
-              "0x1ac0"
-            ]
-          ]
-        },
-        {
-          "name": "WindowProc",
-          "symbol": "?WindowProc@@YGJPAXIIJ@Z",
-          "tu": "src/blupi.cpp",
-          "rva": "0x15f0",
-          "size": 1360,
-          "certificate": "evidence/equivalence/sb1-eggbert-it/WindowProc.json",
-          "proof_method": "sb1-local",
-          "returns_value": true,
-          "code_end": "0x42d",
-          "regions": [],
-          "padding": [
-            [
-              "0x42d",
-              "0x430"
-            ]
-          ],
-          "switches": [
-            {
-              "jump": "0x219",
-              "compare": "0x210",
-              "table": "0x430",
-              "count": 4
-            },
-            {
-              "jump": "0x2f6",
-              "compare": "0x2e3",
-              "table": "0x440",
-              "count": 5,
-              "bytes": "0x454"
-            }
           ]
         }
       ],
+      "source_compilers": {
+        "src/blupi.cpp": "rtm",
+        "src/event.cpp": "rtm"
+      },
       "build_time": {
         "pe": "0x37a15342",
         "resources": "0x37a15341"
@@ -1632,6 +1002,15 @@
         "LANGUAGE_PT=1"
       ],
       "game_text_end": "0x23810",
+      "accepted_functions": [
+        {
+          "symbol": "??0CJauge@@QAE@XZ",
+          "rva": "0x1ed40",
+          "size": 32,
+          "tu": "src/jauge.cpp",
+          "note": "[EVIDENCE] Unique raw match called by STRICT CDecor::CDecor. Missing from the primary CSV and derived address map."
+        }
+      ],
       "accepted_overrides": {
         "?ReadConfig@@YAHPAD@Z": {
           "size": 656,
@@ -1667,14 +1046,6 @@
             "tu": "src/jauge.cpp"
           }
         },
-        "?WindowProc@@YGJPAXIIJ@Z": {
-          "exclude": true,
-          "note": "[OPEN] three alignment-padding bytes before its jump table differ (90 8b ff vs 8d 49 00)"
-        },
-        "?DoInit@@YAHPAXPADH@Z": {
-          "exclude": true,
-          "note": "its reference to WindowProc is verified only once WindowProc is STRICT"
-        },
         "?GetHide@CJauge@@QAEHXZ": {
           "status": "folded",
           "into": {
@@ -1706,98 +1077,6 @@
             [
               "0x5f0",
               "0x5fc"
-            ],
-            [
-              "0x10a2",
-              "0x10da"
-            ],
-            [
-              "0x10e1",
-              "0x10f5"
-            ],
-            [
-              "0x1104",
-              "0x111f"
-            ],
-            [
-              "0x1126",
-              "0x1131"
-            ],
-            [
-              "0x1199",
-              "0x11d1"
-            ],
-            [
-              "0x11d8",
-              "0x11ec"
-            ],
-            [
-              "0x11fb",
-              "0x1216"
-            ],
-            [
-              "0x121d",
-              "0x1228"
-            ],
-            [
-              "0x1261",
-              "0x1279"
-            ],
-            [
-              "0x1286",
-              "0x1299"
-            ],
-            [
-              "0x12aa",
-              "0x12e7"
-            ],
-            [
-              "0x12ec",
-              "0x12f9"
-            ],
-            [
-              "0x12fb",
-              "0x1320"
-            ],
-            [
-              "0x1325",
-              "0x133c"
-            ],
-            [
-              "0x1400",
-              "0x1412"
-            ],
-            [
-              "0x15a5",
-              "0x15dd"
-            ],
-            [
-              "0x15e4",
-              "0x15f8"
-            ],
-            [
-              "0x1608",
-              "0x1623"
-            ],
-            [
-              "0x162a",
-              "0x1635"
-            ],
-            [
-              "0x168c",
-              "0x16c7"
-            ],
-            [
-              "0x16ea",
-              "0x16fc"
-            ],
-            [
-              "0x1701",
-              "0x170d"
-            ],
-            [
-              "0x171c",
-              "0x1723"
             ]
           ]
         },
@@ -1855,48 +1134,13 @@
               "count": 17,
               "bytes": "0x1b34"
             }
-          ],
-          "padding": [
-            [
-              "0x1abd",
-              "0x1ac0"
-            ]
-          ]
-        },
-        {
-          "name": "WindowProc",
-          "symbol": "?WindowProc@@YGJPAXIIJ@Z",
-          "tu": "src/blupi.cpp",
-          "rva": "0x15f0",
-          "size": 1360,
-          "certificate": "evidence/equivalence/sb1-eggbert-pt/WindowProc.json",
-          "proof_method": "sb1-local",
-          "returns_value": true,
-          "code_end": "0x42d",
-          "regions": [],
-          "padding": [
-            [
-              "0x42d",
-              "0x430"
-            ]
-          ],
-          "switches": [
-            {
-              "jump": "0x219",
-              "compare": "0x210",
-              "table": "0x430",
-              "count": 4
-            },
-            {
-              "jump": "0x2f6",
-              "compare": "0x2e3",
-              "table": "0x440",
-              "count": 5,
-              "bytes": "0x454"
-            }
           ]
         }
       ],
+      "source_compilers": {
+        "src/blupi.cpp": "rtm",
+        "src/event.cpp": "rtm"
+      },
       "build_time": {
         "pe": "0x3797753f",
         "resources": "0x3797753f"
@@ -1943,7 +1187,7 @@
           "rva": "0x2a2c0",
           "size": 208,
           "tu": "games/sb2/src/sound.cpp",
-          "note": "[EVIDENCE] STRICT with Blupi 2's historical sound path, including __FILE__ and line 63. Eggbert 2's different descriptor size and line remain open. docs/SB2.md, blocker repair."
+          "note": "[EVIDENCE] STRICT with Blupi 2's historical sound path, including __FILE__ and line 63. Eggbert 2 matches separately with the DX7 descriptor and line 64. docs/SB2.md, blocker repair."
         },
         {
           "symbol": "?SortGetType@@YAHH@Z",
@@ -2113,7 +1357,7 @@
           "rva": "0x2a2c0",
           "size": 208,
           "tu": "games/sb2/src/sound.cpp",
-          "note": "[EVIDENCE] STRICT with Blupi 2's historical sound path, including __FILE__ and line 63. Eggbert 2's different descriptor size and line remain open. docs/SB2.md, blocker repair."
+          "note": "[EVIDENCE] STRICT with Blupi 2's historical sound path, including __FILE__ and line 63. Eggbert 2 matches separately with the DX7 descriptor and line 64. docs/SB2.md, blocker repair."
         },
         {
           "symbol": "?SortGetType@@YAHH@Z",
@@ -2283,7 +1527,7 @@
           "rva": "0x2a2c0",
           "size": 208,
           "tu": "games/sb2/src/sound.cpp",
-          "note": "[EVIDENCE] STRICT with Blupi 2's historical sound path, including __FILE__ and line 63. Eggbert 2's different descriptor size and line remain open. docs/SB2.md, blocker repair."
+          "note": "[EVIDENCE] STRICT with Blupi 2's historical sound path, including __FILE__ and line 63. Eggbert 2 matches separately with the DX7 descriptor and line 64. docs/SB2.md, blocker repair."
         },
         {
           "symbol": "?SortGetType@@YAHH@Z",

@@ -2611,6 +2611,11 @@
           "ref": "blupi_recon:docs/COMPILER_STUDY.md#treateventbase",
           "tier": "PROVEN",
           "counts": "~150 probes, 0 flips with identical code"
+          },
+          {
+            "ref": "blupi_recon:docs/MSVC5KB_VALIDATION.md (2026-12-13)",
+            "tier": "PROVEN",
+            "counts": "Four rank-zero bEnable variants leave 30, 14, 4696 and 8 differing non-relocation bytes. The old-flag copy preserves the canonical payload."
         }
       ],
       "keywords": "treateventbase register rotation negative flags toolchain context probes declaration order",
@@ -4325,6 +4330,16 @@
           "ref": "blupi_recon:scratch/sol-poscpdb/FINDINGS.md, E1: guard order changes costs, but does not imply pooling",
           "tier": "PROVEN",
           "counts": "Two EventButtons baseline/control captures: four literal-byte differences, 161/165 aligned, 606 checks each. Micro priorities swap -5/-7 to -7/-5. ChangePhase transfer worsens 32 -> 34 masked differences, 2021 -> 2019/2029 aligned; rejected."
+          },
+          {
+            "ref": "blupi_recon:docs/MSVC5KB_VALIDATION.md (2026-12-13)",
+            "tier": "PROVEN",
+            "counts": "Four SB2 guard-order transfers to SB1 leave 4668, 5072, 5072 and 5066 differing non-relocation bytes. No improvement on the 32-byte baseline."
+        },
+        {
+          "ref": "blupi_recon:tools/check_sb1_guard.py and docs/MSVC5KB_VALIDATION.md (2026-12-13)",
+          "tier": "PROVEN",
+          "counts": "32 isolated US SP3 guard orders. Seven retain EDI for zero. Moving the demo test immediately after the PLAY pair restores all six exclusion tests. Each retail Blupi and Eggbert 1 candidate has 20 differing bytes, down from 32, with 93 unchanged event peers. WriteInfo switch and separate decision flag forms change the instruction sequence. Diagnostic only."
         },
         {
           "ref": "blupi_recon:tools/c2trace/cut_trace.py; tools/c2trace/cost_trace.py; tools/c2trace/split_trace.py; docs/COMPILER_STUDY.md",
@@ -4946,8 +4961,8 @@
       "construct": "Compile the same pixmap.cpp/button.cpp with only the SDK include directory changed (dx5sdk/INCLUDE, dx6sdk, dx61sdk, dx7sdk/include).",
       "explanation": "With dx7 headers pixmap.cpp falls from 36 to 33 STRICT and decblupi.cpp/button.cpp functions with no DirectX code also flip (register/operand order only); dx6/dx61 flip one button.cpp function. ctxpredict shows the cause: the SDK switch moves the next front-end ID by +690 (pixmap.cpp) and +1,229 (decblupi.cpp), far beyond the windows of the flipped key-order decisions (QuickIcon tolerates +46 under dx5; IsLave +45), i.e. BLUPI-CTX-03. So the dx5 'best fit' only reflects today's header entity counts. The one semantic SDK fact is CSound::CreateSoundBuffer's DSBUFFERDESC of 0x24 bytes (guid3DAlgorithm), declared only by DirectX 7's dsound.h (DIRECTSOUND_VERSION >= 0x0700); with it the function differs only in its __LINE__ immediate (64 vs 63).",
       "experiment": "tools/verify.py --target sb2/eggbert/en --build-dir sdkprobe with games/sb2/recon.json include_dirs set to each SDK, and a scratch include folder of dx5sdk/INCLUDE with dx7sdk dsound.h; tools/fnprobe.py --target sb2/eggbert/en for CreateSoundBuffer (0x2a270) and BltFast (0x28dc0)",
-      "not_when": "Untested: DirectX 8 headers. The historical include set is [OPEN]; the simplest consistent hypothesis is DX7 headers for every TU with source/headers whose entity counts differ from the current reconstruction.",
-      "matching_effect": "Do not read SDK choice from register-only residues. Keep the SB2 manifest's dx5sdk as a reproducing configuration for the current header approximation, and treat the DX7 dsound.h requirement as historical evidence.",
+      "not_when": "DirectX 8 headers remain untested. The DirectPlay GUID table rules out replacing the entire SDK with DX7 under the reconstructed network.cpp.",
+      "matching_effect": "Use the descriptor size to select the DirectSound ABI. DX7 headers for Eggbert 2 sound.cpp and an explicit windows.h include before dsound.h reproduce the 36-byte descriptor and line 64 while preserving peers. Blupi 2 retains DX5 and line 63. The exact original include arrangement remains open.",
       "evidence": [
         {
           "ref": "blupi_recon:docs/SB2.md",
@@ -4961,8 +4976,8 @@
         "function": "CPixmap::BltFast, CSound::CreateSoundBuffer",
         "tu": "games/sb2/src/pixmap.cpp, games/sb2/src/sound.cpp",
         "flags": "/W3 /GX /O2 /ML /Gd /Gy",
-        "compiles": "5 verify runs (11 TUs each) + 3 probes",
-        "outcome": "dx5sdk headers are the best fit for every SB2 TU but sound's DSBUFFERDESC size; no strict gain from changing SDKs",
+        "compiles": "5 early verify runs (11 TUs each) + 3 probes. Eggbert 2 follow-up: full baseline, scratch candidate, canonical verification and acceptance.",
+        "outcome": "Project-wide SDK changes lost matches. The source-specific DX7 headers and windows.h include recover all 208 bytes of Eggbert 2 CreateSoundBuffer at 0x2a270 with both relocations verified.",
         "doc_ref": "docs/SB2.md"
       },
       "legacy_ids": []
@@ -5026,6 +5041,67 @@
         "compiles": "ten focused candidate compiles plus four complete verification builds",
         "outcome": "80 STRICT bytes recovered in each SB2 edition with no existing matches lost; SB1 transfer untested",
         "doc_ref": "docs/SB2.md"
+      },
+      "legacy_ids": []
+    },
+    {
+      "id": "BLUPI-SB1-EVENT-01",
+      "section": "source-forms",
+      "tier": "PROVEN",
+      "scope": "Eggbert 1 ChangePhase, DrawButtons and TreatEventBase, VC5 RTM, DX5",
+      "applies": {"opt": ["O2"]},
+      "title": "Selecting the first row from the page offset restores the Eggbert 1 paging code",
+      "symptoms": {},
+      "symptom": "The first extra ChangePhase difference is at +0x10b0. The expected load of m_filePageOffset into EDI is missing before IMUL.",
+      "construct": "Set m_filePageOffset to zero and assign it to m_fileIndex in both the provider and session lists.",
+      "explanation": "The initial stores agree in both forms. The two member reads together change later scheduling and register choices. RTM also matches TreatEventBase's switch padding when DrawButtons uses the direct title index.",
+      "experiment": "With the Eggbert RTM event unit, substitute literal zero for the initial selection in the provider list, session list or both. Compare the full event TU and verify all language targets.",
+      "not_when": "Either literal-zero selection alone restores all 247 differences. On Blupi US the direct title index costs 30 bytes under SP3, so keep its named cut length.",
+      "evidence": [
+        {
+          "ref": "blupi_recon:docs/MSVC5KB_VALIDATION.md and docs/EGGBERT.md",
+          "tier": "PROVEN",
+          "counts": "Each Eggbert 1 relink corrects 250 bytes. ChangePhase and TreatEventBase retain 32 and 8 differing bytes respectively. DrawButtons stays STRICT."
+        },
+        {
+          "ref": "blupi_recon:docs/MSVC5KB_VALIDATION.md (US SP3 controls, 2026-12-13)",
+          "tier": "PROVEN",
+          "counts": "Negative control on Blupi US. In 22 full compiles, all 20 QUITPLAY mission-selection variants kept EBX at +0x83 with the original guards. Twelve next-character tests retained all eight TreatEventBase differences. Earlier feedback initialization left at least 44."
+        }
+      ],
+      "keywords": "ChangePhase TreatEventBase DrawButtons paging m_filePageOffset m_fileIndex Eggbert RTM",
+      "blupi_status": "validated",
+      "blupi_evidence": {
+        "outcome": "250 corrected bytes in each Eggbert 1 relink, both event functions still EQUIVALENT. Four Blupi reports unchanged.",
+        "doc_ref": "docs/MSVC5KB_VALIDATION.md"
+      },
+      "legacy_ids": []
+    },
+    {
+      "id": "BLUPI-SB1-PAD-01",
+      "section": "layout",
+      "tier": "PROVEN",
+      "scope": "Eggbert 1 WindowProc, VC5 RTM vs SP3, DX5",
+      "applies": {"opt": ["O2"]},
+      "title": "VC5 RTM reproduces the three bytes before Eggbert 1's WindowProc switch tables",
+      "symptoms": {},
+      "symptom": "The only mismatch in the 1360-byte callback is at +0x42d after ret 16.",
+      "construct": "Unchanged src/blupi.cpp, _EGAMES=1, /W3 /GX /O2 /ML /Gd /Gy.",
+      "explanation": "RTM places 90 8b ff before the table at +0x430. SP3 places 8d 49 00. Every other function payload in the application unit is unchanged.",
+      "experiment": "Run tools/fnprobe.py src/blupi.cpp WindowProc 0x15f0 --target sb1/eggbert/en with --tree sp3 and --tree rtm, then verify every language using the application compiler selection.",
+      "not_when": "A project-wide RTM change loses 13 STRICT bodies. This three-byte sequence alone does not identify a project's compiler.",
+      "evidence": [
+        {
+          "ref": "blupi_recon:docs/EGGBERT.md and docs/MSVC5KB_VALIDATION.md",
+          "tier": "PROVEN",
+          "counts": "Each Eggbert 1 language gains 1360 STRICT bytes and verifies 94 callback relocations."
+        }
+      ],
+      "keywords": "WindowProc switch jump table alignment padding nop RTM SP3 Eggbert",
+      "blupi_status": "validated",
+      "blupi_evidence": {
+        "outcome": "WindowProc STRICT in all six Eggbert 1 languages, 1360 bytes with 94 verified relocation sites.",
+        "doc_ref": "docs/EGGBERT.md"
       },
       "legacy_ids": []
     },

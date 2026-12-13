@@ -815,11 +815,12 @@ SB1 image is `557ca92e…`; nothing under `src/`, `port/`, `assets/` or `externa
 [EVIDENCE] Under the independent-target policy, Blupi 2 en/de/fr declare
 `source_overlays: ["games/sb2/blupi"]` in targets.json. Eggbert 2 keeps
 `games/sb2/src/`. An overlay contains whole files, with the last overlay taking precedence;
-logical TU names, oracle identities and certificate declarations stay unchanged. Only four
+logical TU names, oracle identities and certificate declarations stay unchanged. Five
 files currently differ:
 
 | Blupi overlay | Difference and evidence |
 |---|---|
+| `sound.cpp` | Blupi 2 retains the DX5 descriptor and line 63. Eggbert 2 uses the larger descriptor and line 64 (below). |
 | `decor.h`, `decmove.cpp` | Free `SortGetType` declared after the class, exactly the pre-`9e41413` form. Its original 48-byte body/call ABI is unchanged; `MoveObjectSort` regains 240 STRICT bytes. The static member remains Eggbert's STRICT form. Source membership is not uniquely recoverable from that ABI; the static-member witnesses are sb2-decomp and the C# port. |
 | `decblupi.cpp` | `IsMoveTraj` converts the used by-value `pos` directly, exactly the pre-`e1a2e09` form (`b2-continue`, `w-eggprimary` reports). It regains 112 STRICT bytes; Eggbert retains its used `POINT cel`. Both source spellings implement the binary-supported trajectory calculation. |
 | `pixmap.cpp` | Nested palette-capacity guards in `Create`, the `w-solve-pixmap/candidate.diff` form. `Create` itself is byte-identical; Blupi's `BltFast` gains 240 STRICT bytes with no losses. This natural spelling is a reconstruction hypothesis, not an authenticated historical source line. |
@@ -869,6 +870,21 @@ function status, with MouseHotSpot STRICT and both negative addends verified. Bl
 hotspot/sound tables at their original `0x486eb8` / `0x487190`; Eggbert 2 retains eight bytes of upstream
 drift. This equivalent rewrite needs no SDL3 port action. Details: `scratch/w-hotspot/REPORT.md`.
 
+### Eggbert 2 DirectSound (2026-12-13)
+
+[EVIDENCE] The Eggbert 2 executable uses a 36-byte `DSBUFFERDESC` and passes line 64 to
+`TraceErrorDS`. Blupi 2 uses 20 bytes and line 63. The DX5 DirectPlay GUID evidence and
+the earlier project-wide DX7 regressions still apply. Selecting the pinned DX7 headers for
+`games/sb2/src/sound.cpp` alone and including `windows.h` before `dsound.h` gives a unique
+208-byte STRICT match at RVA `0x2a270`. Both relocations resolve, to the historical file
+name at VA `0x48b8f4` and `TraceErrorDS` at VA `0x427060`. The candidate cross-map audit
+found 254 consistent callers and 990 consistent calls, with zero conflicts. The original
+Blupi 2 file lives in the overlay and keeps its STRICT match at RVA `0x2a2c0`.
+
+[HYPOTHESIS] The explicit Windows include and source-specific SDK selection reproduce
+the observed ABI and line number. The executable does not identify the original added
+line or how the developer selected the SDK. No SDK libraries changed.
+
 ## 12. Next targets (estimated bytes)
 
 1. **BlupiStep**: 35,452 original body bytes / 14 diagnostic regions on Blupi 2; 35,449 / 20 on
@@ -877,13 +893,8 @@ drift. This equivalent rewrite needs no SDL3 port action. Details: `scratch/w-ho
 2. **Blupi 2's ChangePhase and DrawButtons**: 6,912 and 7,648 verifier bytes. ChangePhase needs the
    source of the now-observed constant allocation boundary; DrawButtons needs genuine declaration
    context. Neither is strict, despite the original-style constructor loop now matching beside them.
-3. **Blupi 2's smaller residues**: GetBlupiInfo, IsBridge, IsDoor, IsTeleporte, IsOutWater, BltFast and
-   MouseBackDraw; IsDeepWater remains withdrawn. Eggbert retains four withdrawals and
-   its IsWorld/IsDeepWater/IsVentillo residues. MoveObjectSort and IsMoveTraj are now STRICT in both
-   editions through their own source forms. Existing negative probes constrain new source hypotheses.
-4. **Eggbert 2's sound environment**: DX5 plus DX7 dsound.h matches its data evidence, but needs genuine
-   context for GetBlupiInfo/SetBalleTraj/IsBalleTraj and line 64. Blupi 2's sound helper is now accepted
-   separately with its existing DX5 descriptor and line 63.
-5. **Identity/ownership**: the 16-byte GetHide/IsHost shared body (Blupi 0x28150 / Eggbert 0x28100)
-   remains outside acceptance. CEvent::SetDemo has no compiled caller and stays ambiguous. Build and
-   CEvent's constructor are resolved and are no longer matching targets.
+3. **Smaller EQUIVALENT functions** in Blupi 2 are GetBlupiInfo, IsBridge, IsDoor,
+   IsTeleporte, IsDeepWater and IsOutWater. Eggbert 2 has IsWorld, IsDeepWater and
+   IsVentillo. BltFast and MouseBackDraw are already STRICT in Blupi 2.
+4. **Identity/ownership**. The 16-byte GetHide/IsHost shared body belongs to IsHost
+   (Blupi 0x28150, Eggbert 0x28100). GetHide has no independent body to count.

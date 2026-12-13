@@ -1386,6 +1386,55 @@ def validate_certificate(saved, current, name):
     require(saved == current, f'{name}: equivalence certificate changed; review required')
 
 
+def sb1_application(target, comparison, pe, state, out):
+    """Repeat the Eggbert callback and initializer checks using only STRICT bodies."""
+    shared,global_,fd,dd,imports,explicit,starts = state
+    text = next(s for s in pe.sections if s.Name.startswith(b'.text'))
+    base = pe.OPTIONAL_HEADER.ImageBase
+    window = '?WindowProc@@YGJPAXIIJ@Z'
+    entries = {}
+    for symbol, count in ((window, 94), ('?DoInit@@YAHPAXPADH@Z', 235)):
+        (unit,row), = [(u,r) for u in comparison for r in u['functions'] if r['name'] == symbol]
+        obj = Path(unit['object'])
+        coff = cmpfunc.Coff(obj)
+        f, = [f for f in coff.functions() if f.name == symbol]
+        hits = cmpfunc.candidates_for(f, text.get_data())
+        require(len(hits) == 1 and row['status'] == 'STRICT' and len(row['matches']) == 1,
+                f'{symbol}: expected a unique STRICT body')
+        rva = text.VirtualAddress + hits[0]
+        require(int(row['matches'][0]['rva'], 0) == rva and base+rva in starts,
+                f'{symbol}: inventory or comparator location differs')
+        status, rows = cmpfunc.resolve_sites(f, hits[0], text.get_data(), text.VirtualAddress,
+            base, pe, coff, obj, shared, fd, dd, imports, explicit, global_, starts)
+        require(status == 'STRICT' and len(rows) == len(f.relocs) == count
+                and all(r['verified'] for r in rows), f'{symbol}: relocation audit failed')
+        name = symbol[1:symbol.index('@')]
+        if symbol == window:
+            primary = targets.load()
+            primary.check_exe()
+            with pefile.PE(str(primary.exe)) as original:
+                old = int.from_bytes(original.get_data(0x1610+0xad, 4), 'little')
+            fields = [r for r in rows if r['symbol'].startswith('_?hInstance@?1??WindowProc@@')]
+            require(len(fields) == 1 and fields[0]['offset'] == 0xad and fields[0]['addend'] == 0
+                    and int(fields[0]['resolved_symbol_va'], 0) == target.translate(old, 'data'),
+                    'WindowProc local static address map mismatch')
+        else:
+            refs = [r for r in rows if r['symbol'] == window]
+            require(len(refs) == 1 and refs[0]['type'] == 'DIR32' and refs[0]['offset'] == 0x48
+                    and refs[0]['addend'] == 0 and int(refs[0]['resolved_symbol_va'], 0)
+                    == base + int(entries['WindowProc']['rva'], 0), 'WindowProc initializer changed')
+        (out/(name+'-relocations.json')).write_text(json.dumps(rows, indent=2)+'\n', encoding='utf-8')
+        entries[name] = dict(status='STRICT', certificate_required=False, size=len(f.data),
+                             rva=hex(rva), verified_relocations=count,
+                             relocations_sha256=hashed(relocation_binding(rows)))
+        print(f'{name}: STRICT ({count} relocation sites rechecked)')
+    return entries
+
+
+def validate_certificate(saved, current, name):
+    require(saved == current, f'{name}: equivalence certificate changed; review required')
+
+
 def check(target, manifest, comparison, evidence_objects, out_dir, write=False):
     entries = declarations(target, manifest)
     if not entries:
@@ -1417,7 +1466,7 @@ def check(target, manifest, comparison, evidence_objects, out_dir, write=False):
         require(Path(unit['object']).stem.endswith('_'+Path(entry['tu']).stem), f'{name}: TU changed')
         entry_identity = None
         if pe.OPTIONAL_HEADER.ImageBase+rva not in state[-1]:
-            require(target.name.startswith('sb1/eggbert/') and name == 'WindowProc', f'{name}: not an oracle entry')
+            require(target.name in ('sb1/eggbert/demo', 'sb1/eggbert/value') and name == 'WindowProc', f'{name}: not an oracle entry')
             entry_identity = sb1_window_entry(comparison,pe,state,entry)
         require(row['status'] in ('MISMATCH', 'STRICT', 'FOLDED'), f'{name}: unexpected byte status')
         if row['status'] in ('STRICT','FOLDED'):
@@ -1444,7 +1493,7 @@ def check(target, manifest, comparison, evidence_objects, out_dir, write=False):
             checks['pure_callee_identity'] = pure
         if entry_identity:
             checks['entry_identity'] = entry_identity
-        if target.name.startswith('sb1/eggbert/') and name == 'WindowProc':
+        if target.name in ('sb1/eggbert/demo', 'sb1/eggbert/value') and name == 'WindowProc':
             checks['static_data_identity'] = sb1_window_static(target,f,coff,Path(unit['object']),pe,state,rva)
         shared, globals_, fd, dd, imports, explicit, starts = state
         rr = []
@@ -1520,7 +1569,9 @@ def check(target, manifest, comparison, evidence_objects, out_dir, write=False):
         if entry_identity:
             starts.add(va)
         print(f'{name}: EQUIVALENT ({size:,} bytes; static local proof; byte status MISMATCH)')
-    if target.name.startswith('sb1/eggbert/'):
+    if targets.retail_eggbert(target.name):
+        results.update(sb1_application(target, comparison, pe, state, out))
+    elif target.name in ('sb1/eggbert/demo', 'sb1/eggbert/value'):
         results['DoInit'] = sb1_doinit(comparison,pe,state,certified_entries,out)
     accepted = [r for r in results.values() if r['status'] == 'EQUIVALENT']
     print(f'EQUIVALENT tier: {len(accepted)} functions, {sum(r["size"] for r in accepted):,} bytes (excluded from STRICT coverage)')

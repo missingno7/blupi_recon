@@ -30,6 +30,9 @@
   },
   "toolchain": {
     "tree": "sp3",
+    "source_sdks": {
+      "games/sb2/src/sound.cpp": "dx7"
+    },
     "include_dirs": [
       "C:\\tools\\dx5sdk\\INCLUDE"
     ],
@@ -2564,6 +2567,12 @@
       "tu": "games/sb2/src/network.cpp"
     },
     {
+      "symbol": "?IsHost@CNetwork@@QAEHXZ",
+      "rva": "0x00028100",
+      "size": 16,
+      "tu": "games/sb2/src/network.cpp"
+    },
+    {
       "symbol": "??0CPixmap@@QAE@XZ",
       "rva": "0x00028110",
       "size": 144,
@@ -2883,6 +2892,12 @@
       "tu": "games/sb2/src/pixmap.cpp"
     },
     {
+      "symbol": "?CreateSoundBuffer@CSound@@QAEHHKKKKH@Z",
+      "rva": "0x0002a270",
+      "size": 208,
+      "tu": "games/sb2/src/sound.cpp"
+    },
+    {
       "symbol": "?ReadData@CSound@@QAEHPAUIDirectSoundBuffer@@PAU_iobuf@@KK@Z",
       "rva": "0x0002a340",
       "size": 304,
@@ -3079,12 +3094,6 @@
       "rva": "0x0002b370",
       "size": 48,
       "tu": "games/sb2/src/text.cpp"
-    },
-    {
-      "symbol": "?IsHost@CNetwork@@QAEHXZ",
-      "rva": "0x00028100",
-      "size": 16,
-      "tu": "games/sb2/src/network.cpp"
     }
   ],
   "symbol_mappings": [

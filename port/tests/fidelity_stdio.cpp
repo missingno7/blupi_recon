@@ -21,6 +21,30 @@ int __real_blupi_hist_fclose(BlupiFile*);
 int __wrap_blupi_hist_fclose(BlupiFile* f) {if(f) ++closes;return __real_blupi_hist_fclose(f);}
 }
 static void check(bool ok,const char* why) {if(!ok) {printf("FAIL %s\n",why);++failures;}}
+static void checkMissionDeletion(const std::string& root)
+{
+    static CDecor decor;
+    const std::string game = root + "/game";
+    blupi::vfs::set_roots("",game);
+    check(decor.Write(0,42,FALSE),"seed installed mission");
+    blupi::vfs::set_roots(game,root + "/profile");
+    char source[] = "data\\world042.blp";
+    char loaded[] = "DATA\\U007-002.BLP";
+    const char* created = "data\\u007-001.blp";
+    check(decor.Write(7,1,TRUE),"create editor mission");
+    check(CEvent::CopyMission(source,loaded)==FALSE,"import user mission");
+    check(!blupi::vfs::resolve_read(created).empty(),"editor mission exists");
+    // DeleteMission always returns TRUE. Check the files the menu will see.
+    decor.DeleteMission(7,1,TRUE);
+    check(blupi::vfs::resolve_read(created).empty(),"delete editor mission");
+    check(!blupi::vfs::resolve_read(loaded).empty(),"other slot survives");
+    decor.DeleteMission(7,2,TRUE);
+    check(blupi::vfs::resolve_read(loaded).empty(),"delete imported mission");
+    check(blupi_hist_remove(loaded)!=0,"missing user file fails removal");
+    check(blupi_hist_remove(source)!=0,"cannot remove installed mission");
+    check(!blupi::vfs::resolve_read(source).empty(),"installed mission survives");
+}
+
 int main(int argc,char** argv)
 {
     if(argc!=2) return 2;
@@ -54,6 +78,7 @@ int main(int argc,char** argv)
     check(CEvent::CopyMission((char*)"short.blp",(char*)"copy.blp")==FALSE&&closes==2,"CopyMission short final block succeeds and closes both");
     f=blupi_hist_fopen("copy.blp","rb"); if(!f) return 2;
     char copied[4]={};check(blupi_hist_fread(copied,1,4,f)==3&&std::string(copied,3)=="abc","CopyMission exact bytes");blupi_hist_fclose(f);
-    printf("stdio error/EOF contracts failures=%d\n",failures);
+    checkMissionDeletion(argv[1]);
+    printf("stdio contracts failures=%d\n",failures);
     return failures?1:0;
 }
